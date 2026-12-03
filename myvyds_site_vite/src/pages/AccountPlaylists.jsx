@@ -1,0 +1,97 @@
+import { StrictMode, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+      <AccountPlaylists />
+  </StrictMode>,
+)
+
+import AccountPageHeader from '../components/AccountPageHeader.jsx';
+import VideoCell from '../components/VideoCell.jsx';
+import Footer from '../components/Footer.jsx';
+import AISlowDownLink from '../components/AISlowDownLink.jsx';
+import PlaylistCell from '../components/PlaylistCell.jsx';
+
+import { buildFullURL, getUrlParameters, isEmptyObject, parseJSONTextWithBigInt, getUsername, isLoggedInMyvyds, getSessionId, getUsernameSessionIdForm } from '../misc_functions.js';
+
+function AccountPlaylists() {
+  let urlParameters = getUrlParameters();
+  let user_id;
+  if (urlParameters.has("user_id")) {
+    user_id = urlParameters.get("user_id");
+  } else {
+    user_id = "USER NOT FOUND";
+    //TODO: Redirect to 404 page. 
+  }
+
+  let user_id_encoded = encodeURIComponent(user_id);
+  let [user_data, setUserData] = useState({});
+  let is_user_data_set = !isEmptyObject(user_data);
+  if (!is_user_data_set) {
+    fetch(buildFullURL(`/user/get_public_info?user_id=${user_id_encoded}`))
+      .then((resp) => resp.text())
+      .then((text) => setUserData(parseJSONTextWithBigInt(text)));
+  }
+
+  let [playlists_data, setPlaylistsData] = useState([]);
+  let is_playlists_data_set = playlists_data.length != 0;
+  if (!is_playlists_data_set) {
+    let parsePlaylistNames = (user_id, json_data) => {
+      let pl_data = [];
+      for (let name of json_data["public_playlist_names"]) {
+        pl_data.push({
+          user_id: user_id,
+          name: name,
+          public: true
+        });
+      }
+      if (json_data["private_playlist_names"] != undefined) {
+        for (let name of json_data["private_playlist_names"]) {
+          pl_data.push({
+            user_id: user_id,
+            name: name,
+            public: false
+          });
+        }
+      }
+      return pl_data;
+    };
+    let cookie_username = getUsername();
+    if (isLoggedInMyvyds() && user_id === cookie_username) {
+      let api_url = buildFullURL(`/user/get_playlist_names`);
+      let xhr = new XMLHttpRequest();
+      xhr.open("POST", api_url, true);
+      xhr.onload = () => {
+        let json_data = parseJSONTextWithBigInt(xhr.responseText);
+        setPlaylistsData(parsePlaylistNames(cookie_username, json_data));
+      };
+      xhr.send(getUsernameSessionIdForm());
+    } else {
+      let api_url = buildFullURL(`/user/get_public_playlist_names?user_id=${user_id}`);
+      fetch(api_url).then((resp) => resp.text()).then((text) => {
+        let json_data = parseJSONTextWithBigInt(text);
+        setPlaylistsData(parsePlaylistNames(user_id, json_data));
+      });
+    }
+  }
+
+  return (
+    <>
+      <AccountPageHeader user_id={user_id} user_data={user_data} />
+      <div className="grid-videos-container">
+        {
+          is_playlists_data_set ? 
+            (() => {
+              let playlist_react_items = [];
+              for (let playlist_data of playlists_data) {
+                playlist_react_items.push(<PlaylistCell user_id={user_id} {...playlist_data} />);
+              }
+              return playlist_react_items;
+            })()
+            : null
+        }
+      </div>
+    </>
+  );
+}

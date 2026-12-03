@@ -172,8 +172,19 @@ export function setSessionId(session_id) {
 }
 
 export function getSessionId() {
-  let bi = BigInt(getCookie("session_id"));
+  let c = getCookie("session_id");
+  if (c == undefined) {
+    return undefined;
+  }
+  let bi = BigInt(c);
   return BigInt.asUintN(64, bi);
+}
+
+export function getUsernameSessionIdForm() {
+  let form = new FormData();
+  form.append("username", getUsername());
+  form.append("session_id", getSessionId());
+  return form;
 }
 
 export function isLoggedIn(check_login_function) {

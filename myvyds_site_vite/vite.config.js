@@ -16,6 +16,7 @@ export default defineConfig({
       account: 'account.html',
       account_videos: './account/videos.html',
       account_comments: './account/comments.html',
+      account_playlists: './account/playlists.html',
     }
   },
   optimizeDeps: {
