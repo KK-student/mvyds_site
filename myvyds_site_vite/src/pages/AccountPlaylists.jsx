@@ -16,6 +16,7 @@ import PlaylistCell from '../components/PlaylistCell.jsx';
 import { buildFullURL, getUrlParameters, isEmptyObject, parseJSONTextWithBigInt, getUsername, isLoggedInMyvyds, getSessionId, getUsernameSessionIdForm } from '../misc_functions.js';
 
 function AccountPlaylists() {
+  // alert("STOP");
   let urlParameters = getUrlParameters();
   let user_id;
   if (urlParameters.has("user_id")) {
@@ -24,6 +25,8 @@ function AccountPlaylists() {
     user_id = "USER NOT FOUND";
     //TODO: Redirect to 404 page. 
   }
+  let cookie_username = getUsername();
+  let viewing_own = isLoggedInMyvyds() && user_id === cookie_username;
 
   let user_id_encoded = encodeURIComponent(user_id);
   let [user_data, setUserData] = useState({});
@@ -34,8 +37,8 @@ function AccountPlaylists() {
       .then((text) => setUserData(parseJSONTextWithBigInt(text)));
   }
 
-  let [playlists_data, setPlaylistsData] = useState([]);
-  let is_playlists_data_set = playlists_data.length != 0;
+  let [playlists_data, setPlaylistsData] = useState(null);
+  let is_playlists_data_set = playlists_data != null;
   if (!is_playlists_data_set) {
     let parsePlaylistNames = (user_id, json_data) => {
       let pl_data = [];
@@ -57,8 +60,7 @@ function AccountPlaylists() {
       }
       return pl_data;
     };
-    let cookie_username = getUsername();
-    if (isLoggedInMyvyds() && user_id === cookie_username) {
+    if (viewing_own) {
       let api_url = buildFullURL(`/user/get_playlist_names`);
       let xhr = new XMLHttpRequest();
       xhr.open("POST", api_url, true);
@@ -85,7 +87,7 @@ function AccountPlaylists() {
             (() => {
               let playlist_react_items = [];
               for (let playlist_data of playlists_data) {
-                playlist_react_items.push(<PlaylistCell user_id={user_id} {...playlist_data} />);
+                playlist_react_items.push(<PlaylistCell user_id={user_id} is_public={playlist_data.public} {...playlist_data} viewing_own={viewing_own} key={Math.floor(Math.random() * Number.MAX_SAFE_INTEGER)} />);
               }
               return playlist_react_items;
             })()

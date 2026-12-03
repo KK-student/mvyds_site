@@ -1,8 +1,11 @@
 import { useState } from 'react';
 
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
+
 import { buildFullURL, parseJSONTextWithBigInt, getUsername, isLoggedInMyvyds, getSessionId, getUsernameSessionIdForm } from '../misc_functions.js';
 
-export default function PlaylistCell({ user_id, name, is_public }) {
+export default function PlaylistCell({ user_id, name, is_public, viewing_own = false }) {
   let user_id_encoded = encodeURIComponent(user_id);
   let playlist_name_encoded = encodeURIComponent(name);
   let [playlist_data, setPlaylistData] = useState(null);
@@ -27,6 +30,20 @@ export default function PlaylistCell({ user_id, name, is_public }) {
       xhr.send(form);
     }
   }
+  console.log(`Playlist info: user_id="${user_id}", name="${name}", is_public=${is_public}, viewing_own=${viewing_own}`);
+  console.log("playlist_data: ");
+  console.log(playlist_data);
+
+  let is_playlist_public;
+  if (data_loaded) {
+    is_playlist_public = is_public ? true : playlist_data["public"];
+  } else {
+    is_playlist_public = false;
+  }
+
+  // let thumbnail_img = data_loaded ? <img src={buildFullURL(`/video/thumbnail_image?v=${playlist_data.video_ids[0]}`)} alt={`Icon for the playlist named "${name}"`} /> : <FontAwesomeIcon icon={faFolderOpen} />;
+  // let thumbnail_img = <FontAwesomeIcon icon={faFolderOpen} size="2xl" style={{width: "100%"}}/>;
+  let thumbnail_img = <img src="/folder-open-solid.svg" style={{width: "100%"}} alt={`Icon for the playlist named "${name}"`} />
 
   return (
     <>
@@ -34,9 +51,12 @@ export default function PlaylistCell({ user_id, name, is_public }) {
         `/playlist.html?public=true&user_id=${user_id_encoded}&playlist_name=${playlist_name_encoded}` : 
         `/playlist.html?public=false&playlist_name=${playlist_name_encoded}`
       } className="cell playlist-cell">
-        <img src='/public/favicon.svg' alt={`Icon for the playlist named "${name}"`} />
+        {thumbnail_img}
         <p className="playlist-cell-title">{name}</p>
         <p className="playlist-cell-vid-count">{data_loaded ? `${playlist_data.video_ids.length} videos` : `Loading...`}</p>
+        <div className="playlist-cell-info-icons">
+          {viewing_own ? <FontAwesomeIcon icon={is_playlist_public ? faEye : faEyeSlash} /> : null}
+        </div>
       </a>
     </>
   );
