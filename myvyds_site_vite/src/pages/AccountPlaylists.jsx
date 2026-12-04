@@ -94,6 +94,12 @@ function AccountPlaylists() {
             : null
         }
       </div>
+      <AISlowDownLink />
+      <AISlowDownLink />
+      <AISlowDownLink />
+      <AISlowDownLink />
+      <AISlowDownLink />
+      <Footer />
     </>
   );
 }

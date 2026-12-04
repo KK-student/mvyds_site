@@ -12,22 +12,28 @@ export default function PlaylistCell({ user_id, name, is_public, viewing_own = f
   let data_loaded = playlist_data != null;
   if (!data_loaded) {
     if (is_public) {
-      fetch(buildFullURL(`/user/get_public_playlist?user_id=${user_id_encoded}&playlist_name=${playlist_name_encoded}`))
-        .then((resp) => resp.text())
-        .then((text) => {
-          let json_data = parseJSONTextWithBigInt(text);
-          setPlaylistData(json_data);
-        });
+      // fetch(buildFullURL(`/user/get_public_playlist?user_id=${user_id_encoded}&playlist_name=${playlist_name_encoded}`))
+      //   .then((resp) => resp.text())
+      //   .then((text) => {
+      //     let json_data = parseJSONTextWithBigInt(text);
+      //     setPlaylistData(json_data);
+      //   });
+      setTimeout(() => {
+        setPlaylistData(getPublicPlaylistInfo(user_id, name));
+      });
     } else {
-      let xhr = new XMLHttpRequest();
-      xhr.open("POST", buildFullURL(`/user/get_personal_playlist`), true);
-      xhr.onload = () => {
-        let json_data = parseJSONTextWithBigInt(xhr.responseText);
-        setPlaylistData(json_data);
-      };
-      let form = getUsernameSessionIdForm();
-      form.append("playlist_name", name);
-      xhr.send(form);
+      // let xhr = new XMLHttpRequest();
+      // xhr.open("POST", buildFullURL(`/user/get_personal_playlist`), true);
+      // xhr.onload = () => {
+      //   let json_data = parseJSONTextWithBigInt(xhr.responseText);
+      //   setPlaylistData(json_data);
+      // };
+      // let form = getUsernameSessionIdForm();
+      // form.append("playlist_name", name);
+      // xhr.send(form);
+      setTimeout(() => {
+        setPlaylistData(getPrivatePlaylistInfo(name));
+      });
     }
   }
   console.log(`Playlist info: user_id="${user_id}", name="${name}", is_public=${is_public}, viewing_own=${viewing_own}`);
@@ -60,4 +66,31 @@ export default function PlaylistCell({ user_id, name, is_public, viewing_own = f
       </a>
     </>
   );
+}
+
+export function getPublicPlaylistInfo(user_id, playlist_name) {
+  let result;
+  let user_id_encoded = encodeURIComponent(user_id);
+  let playlist_name_encoded = encodeURIComponent(playlist_name);
+  let xhr = new XMLHttpRequest();
+  xhr.open("GET", buildFullURL(`/user/get_public_playlist?user_id=${user_id_encoded}&playlist_name=${playlist_name_encoded}`), false);
+  xhr.onload = () => {
+    result = parseJSONTextWithBigInt(xhr.responseText);
+  };
+  xhr.send();
+  return result;
+}
+
+export function getPrivatePlaylistInfo(playlist_name) {
+  let result;
+  let xhr = new XMLHttpRequest();
+  xhr.open("POST", buildFullURL(`/user/get_personal_playlist`), false);
+  xhr.onload = () => {
+    result = parseJSONTextWithBigInt(xhr.responseText);
+  };
+  let form = getUsernameSessionIdForm();
+  form.append("playlist_name", playlist_name);
+  xhr.send(form);
+
+  return result;
 }
