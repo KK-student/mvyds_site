@@ -150,6 +150,8 @@ fn get_data_mime_type(data: &Vec<u8>, file_extension: Option<String>) -> String 
     match file_extension {
         Some(ext) => match ext.to_lowercase().as_str() {
             "css" => "text/css".to_string(),
+            "js" => "application/javascript".to_string(),
+            "jsx" => "application/javascript".to_string(),
             _ => unknown_detect(data),
         },
         None => unknown_detect(data),
