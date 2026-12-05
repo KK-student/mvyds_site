@@ -11,6 +11,7 @@ import AccountPageHeader from '../components/AccountPageHeader.jsx';
 import VideoCell from '../components/VideoCell.jsx';
 import Footer from '../components/Footer.jsx';
 import AISlowDownLink from '../components/AISlowDownLink.jsx';
+import GridVideosContainer from '../components/GridVideosContainer.jsx';
 
 import { buildFullURL, getUrlParameters, isEmptyObject, parseJSONTextWithBigInt } from '../misc_functions.js';
 
@@ -43,9 +44,7 @@ function AccountVideos() {
   return(
     <>
       <AccountPageHeader user_id={user_id} user_data={user_data} />
-      <div className="grid-videos-container">
-        {...video_cells}
-      </div>
+      <GridVideosContainer video_ids={is_user_data_set ? user_data.videos : []}/>
       <AISlowDownLink />
       <AISlowDownLink />
       <AISlowDownLink />

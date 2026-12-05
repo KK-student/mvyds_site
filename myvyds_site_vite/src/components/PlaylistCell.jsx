@@ -54,8 +54,8 @@ export default function PlaylistCell({ user_id, name, is_public, viewing_own = f
   return (
     <>
       <a href={is_public ? 
-        `/playlist.html?public=true&user_id=${user_id_encoded}&playlist_name=${playlist_name_encoded}` : 
-        `/playlist.html?public=false&playlist_name=${playlist_name_encoded}`
+        `/account/playlist.html?public=true&user_id=${user_id_encoded}&playlist_name=${playlist_name_encoded}` : 
+        `/account/playlist.html?public=false&playlist_name=${playlist_name_encoded}`
       } className="cell playlist-cell">
         {thumbnail_img}
         <p className="playlist-cell-title">{name}</p>

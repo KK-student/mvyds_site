@@ -212,3 +212,14 @@ export function isLoggedInMyvyds() {
   });
 }
 
+export function parseBoolString(input) {
+  let lc = input.toLowerCase();
+  if (lc === "true") {
+    return true;
+  } else if (lc === "false") {
+    return false;
+  } else {
+    return undefined;
+  }
+}
+
