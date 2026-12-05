@@ -1,6 +1,9 @@
 import { useState } from "react";
 
-import { parseJSONTextWithBigInt, buildFullURL } from '../misc_functions.js';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faEllipsisVertical } from '@fortawesome/free-solid-svg-icons'
+
+import { parseJSONTextWithBigInt, buildFullURL, isLoggedInMyvyds } from '../misc_functions.js';
 
 export default function VideoCell({id}) {
   let [videoBasicInfo, setVideoBasicInfo] = useState(undefined);
@@ -22,10 +25,44 @@ export default function VideoCell({id}) {
     title = videoBasicInfo.name;
     description = videoBasicInfo.description;
   }
+
+  let [show_menu, setShowMenu] = useState(false);
+  let is_logged_in = isLoggedInMyvyds();
+
+  let MenuItem = ({ text, onClick }) => {
+    return (
+      <>
+        <button type="submit" className="video_cell_menu_item" onClick={(e) => {
+          e.preventDefault();
+          onClick(e);
+        }}>{text}</button>
+      </>
+    );
+  };
+  let logged_in_menu_items = is_logged_in ? [
+    <MenuItem text="Add to playlist" onClick={(e) => {
+      console.log("Adding a video to a playlist. ");
+    }} />,
+    <MenuItem text="Remove from playlist" onClick={(e) => {
+      console.log("Removing a video from a playlist. ");
+    }} />
+  ] : [];
+
   return (
     <>
       <a href={"/watch.html?v=" + id} className="cell video_cell">
-        <img src={buildFullURL("/video/thumbnail_image?v=" + id)} alt={"Thumbnail image for the video titled \"" + title + "\""} />
+        <div className="thumbnail_container">
+          <button type="submit" onClick={(e) => {
+            e.preventDefault();
+            setShowMenu(!show_menu);
+          }}><FontAwesomeIcon icon={faEllipsisVertical} /></button>
+          {show_menu ? 
+            <div className="video_cell_menu_items">
+              {...logged_in_menu_items}
+            </div>
+            : null}
+          <img src={buildFullURL("/video/thumbnail_image?v=" + id)} alt={"Thumbnail image for the video titled \"" + title + "\""} />
+        </div>
         <p className="video_cell_title">{title}</p>
         <p className="video_cell_description">{description}</p>
       </a>
