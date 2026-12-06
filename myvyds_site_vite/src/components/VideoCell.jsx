@@ -69,6 +69,11 @@ export default function VideoCell({id}) {
             <option value="sample_option_2">Sample option #2</option>
           </select>
           <button type="submit">Submit</button>
+          <button type="cancel" onClick={(e) => {
+            e.preventDefault();
+            let popover = document.querySelector(`#v${id}-popover`);
+            popover.hidePopover();
+          }}>Cancel</button>
         </form>
       </>
     } />,
