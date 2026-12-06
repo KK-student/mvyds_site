@@ -39,29 +39,34 @@ export default function VideoCell({id}) {
       </>
     );
   };
-  let DialogMenuItem = ({ id, className, text, child }) => {
+  let DialogMenuItem = ({ id, text, child }) => {
     return (
       <>
         <div>
           <button popovertarget={id}>{text}</button>
-          <div className={className} id={id} popover="true">
+          <div id={id} popover="true">
             {child}
           </div>
         </div>
       </>
     );
   }; 
-  let logged_in_menu_items = is_logged_in ? [
-    <DialogMenuItem text="Add to playlist" id={`v${id}-popover`} className="sample_dialog" child={
+  let SelectPlaylistMenuItem = ({ video_id, text, processData }) => {
+    let element_id = `v${video_id}-popover`;
+    let element_id_form = `${element_id}-form`;
+    return (
       <>
-        <form id={`v${id}-popover-form`} onSubmit={(e) => {
+    <DialogMenuItem text={text} id={element_id} child={
+      <>
+        <form id={element_id_form} onSubmit={(e) => {
           e.preventDefault();
           const form = e.currentTarget;
           const formData = new FormData(form);
           const data = Object.fromEntries(formData.entries());
           console.log(data);
-          let popover = document.querySelector(`#v${id}-popover`);
+          let popover = document.querySelector(`#${element_id}`);
           popover.hidePopover();
+              processData(data, popover, element_id, element_id_form);
         }}>
           <label htmlFor="playlist_names">Choose a playlist: </label>
           <select id="playlist_names" name="playlist_names">
@@ -71,12 +76,19 @@ export default function VideoCell({id}) {
           <button type="submit">Submit</button>
           <button type="cancel" onClick={(e) => {
             e.preventDefault();
-            let popover = document.querySelector(`#v${id}-popover`);
+            let popover = document.querySelector(`#${element_id}`);
             popover.hidePopover();
           }}>Cancel</button>
         </form>
       </>
-    } />,
+    } />
+      </>
+    );
+  };
+  let logged_in_menu_items = is_logged_in ? [
+    <SelectPlaylistMenuItem text="Add to playlist" video_id={id} processData={(data, popover, element_id, element_id_form) => {
+      console.log("Hello from processData!");
+    }} />,
     <MenuItem text="Remove from playlist" onClick={(e) => {
       console.log("Removing a video from a playlist. ");
     }} />
