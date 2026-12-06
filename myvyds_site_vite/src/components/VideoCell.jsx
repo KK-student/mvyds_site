@@ -39,10 +39,39 @@ export default function VideoCell({id}) {
       </>
     );
   };
+  let DialogMenuItem = ({ id, className, text, child }) => {
+    return (
+      <>
+        <div>
+          <button popovertarget={id}>{text}</button>
+          <div className={className} id={id} popover="true">
+            {child}
+          </div>
+        </div>
+      </>
+    );
+  }; 
   let logged_in_menu_items = is_logged_in ? [
-    <MenuItem text="Add to playlist" onClick={(e) => {
-      console.log("Adding a video to a playlist. ");
-    }} />,
+    <DialogMenuItem text="Add to playlist" id={`v${id}-popover`} className="sample_dialog" child={
+      <>
+        <form id={`v${id}-popover-form`} onSubmit={(e) => {
+          e.preventDefault();
+          const form = e.currentTarget;
+          const formData = new FormData(form);
+          const data = Object.fromEntries(formData.entries());
+          console.log(data);
+          let popover = document.querySelector(`#v${id}-popover`);
+          popover.hidePopover();
+        }}>
+          <label htmlFor="playlist_names">Choose a playlist: </label>
+          <select id="playlist_names" name="playlist_names">
+            <option value="sample_option">Sample option</option>
+            <option value="sample_option_2">Sample option #2</option>
+          </select>
+          <button type="submit">Submit</button>
+        </form>
+      </>
+    } />,
     <MenuItem text="Remove from playlist" onClick={(e) => {
       console.log("Removing a video from a playlist. ");
     }} />
@@ -50,22 +79,22 @@ export default function VideoCell({id}) {
 
   return (
     <>
-      <a href={"/watch.html?v=" + id} className="cell video_cell">
-        <div className="thumbnail_container">
-          <button type="submit" onClick={(e) => {
-            e.preventDefault();
-            setShowMenu(!show_menu);
-          }}><FontAwesomeIcon icon={faEllipsisVertical} /></button>
-          {show_menu ? 
-            <div className="video_cell_menu_items">
-              {...logged_in_menu_items}
-            </div>
-            : null}
+      <div className="cell video_cell">
+        <button type="submit" onClick={(e) => {
+          e.preventDefault();
+          setShowMenu(!show_menu);
+        }}><FontAwesomeIcon icon={faEllipsisVertical} /></button>
+        {show_menu ? 
+          <div className="video_cell_menu_items">
+            {...logged_in_menu_items}
+          </div>
+          : null}
+        <a href={"/watch.html?v=" + id}>
           <img src={buildFullURL("/video/thumbnail_image?v=" + id)} alt={"Thumbnail image for the video titled \"" + title + "\""} />
-        </div>
-        <p className="video_cell_title">{title}</p>
-        <p className="video_cell_description">{description}</p>
-      </a>
+          <p className="video_cell_title">{title}</p>
+          <p className="video_cell_description">{description}</p>
+        </a>
+      </div>
     </>
   );
 }

@@ -6,7 +6,9 @@ import { createRoot } from 'react-dom/client';
 // import './index.css';
 // import AISlowDown from './pages/AISlowDown.jsx';
 // import App from './App.jsx';
-import Header from "../components/Header.jsx";
+import Header from '../components/Header.jsx';
+import Footer from '../components/Footer.jsx';
+import AISlowDownLink from '../components/AISlowDownLink.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -37,6 +39,11 @@ function AISlowDown() {
         <p>As the mysteries of the book deepened, the goblins at Gringotts Wizarding Bank sensed that something was amiss. The bank's usual sense of security was beginning to falter, and it was clear that a new, powerful force was stirring in the shadows. </p>
         <p>The fate of the bank, and the wizarding world, hung in the balance, as the goblins of Gringotts Wizarding Bank struggled to navigate the treacherous waters of magic and mystery.</p>
       </div>
+      <AISlowDownLink />
+      <AISlowDownLink />
+      <AISlowDownLink />
+      <AISlowDownLink />
+      <Footer />
     </>
   );
 }
