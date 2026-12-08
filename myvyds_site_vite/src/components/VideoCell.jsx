@@ -7,7 +7,7 @@ import { getAllUserPlaylists, getUserPublicPlaylists } from './PlaylistCell.jsx'
 
 import { parseJSONTextWithBigInt, jsonStringifyWithBigInt, buildFullURL, isLoggedInMyvyds, randomUInt, getUsernameSessionIdForm } from '../misc_functions.js';
 
-export default function VideoCell({id}) {
+export default function VideoCell({id, extra_menu_items}) {
   let [videoBasicInfo, setVideoBasicInfo] = useState(undefined);
   if (videoBasicInfo == undefined) {
     console.log("Fetching video for video with id: " + id);
@@ -108,11 +108,20 @@ export default function VideoCell({id}) {
       if (!addVideoIDsToPlaylist([id], data.playlist_name)) {
         console.error(`Failed to add the video id to the playlist with the name "${data.playlist_name}": ${id}`);
       };
-    }} />,
-    <MenuItem text="Remove from playlist" onClick={(e) => {
-      console.log("Removing a video from a playlist. ");
     }} />
+    // <MenuItem text="Remove from playlist" onClick={(e) => {
+    //   console.log("Removing a video from a playlist. ");
+    // }} />
   ] : [];
+  let extra_menu_items_react = [];
+  for (let item of extra_menu_items) {
+    extra_menu_items_react.push(<MenuItem key={randomUInt()} text={item.text} onClick={(e) => {
+      item.onClick(e, id);
+      if (item.afterClick != undefined) {
+        item.afterClick(id);
+      }
+    }} />);
+  }
 
   return (
     <>
@@ -124,6 +133,7 @@ export default function VideoCell({id}) {
         {show_menu ? 
           <div className="video_cell_menu_items">
             {...logged_in_menu_items}
+            {...extra_menu_items_react}
           </div>
           : null}
         <a href={"/watch.html?v=" + id}>

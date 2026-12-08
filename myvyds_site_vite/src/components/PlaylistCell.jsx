@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
 
-import { buildFullURL, parseJSONTextWithBigInt, getUsername, isLoggedInMyvyds, getSessionId, getUsernameSessionIdForm } from '../misc_functions.js';
+import { buildFullURL, parseJSONTextWithBigInt, jsonStringifyWithBigInt, getUsername, isLoggedInMyvyds, getSessionId, getUsernameSessionIdForm } from '../misc_functions.js';
 
 export default function PlaylistCell({ user_id, name, is_public, viewing_own = false }) {
   let user_id_encoded = encodeURIComponent(user_id);
@@ -120,4 +120,17 @@ export function getUserPublicPlaylists(user_id) {
   xhr.send(form);
 
   return result;
+}
+
+export function removeVideoIDsFromPlaylist(video_ids, playlist_name) {
+  let xhr = new XMLHttpRequest();
+  let options = {
+    name: playlist_name,
+    video_ids: video_ids
+  };
+  xhr.open("POST", buildFullURL(`/user/remove_from_playlist`), false);
+  let form = getUsernameSessionIdForm();
+  form.append("options", jsonStringifyWithBigInt(options));
+  xhr.send(form);
+  return xhr.status >= 200 && xhr.status < 300;
 }

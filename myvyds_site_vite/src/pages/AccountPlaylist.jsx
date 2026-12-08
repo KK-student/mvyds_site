@@ -7,7 +7,7 @@ import AISlowDownLink from '../components/AISlowDownLink.jsx';
 import Footer from '../components/Footer.jsx';
 import GridVideosContainer from '../components/GridVideosContainer.jsx';
 
-import { getPublicPlaylistInfo, getPrivatePlaylistInfo } from '../components/PlaylistCell.jsx';
+import { getPublicPlaylistInfo, getPrivatePlaylistInfo, removeVideoIDsFromPlaylist } from '../components/PlaylistCell.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -85,12 +85,25 @@ function AccountPlaylist() {
   console.log(user_data);
   console.log("playlist_data: ");
   console.log(playlist_data);
+  let extra_menu_items;
+  if (isLoggedInMyvyds() && is_data_set) {
+    extra_menu_items = [{
+      text: "Remove from playlist",
+      onClick: (e, id) => {
+        e.preventDefault();
+        removeVideoIDsFromPlaylist([id], playlist_name);
+      },
+      afterClick: (_id) => {
+        setPageData(null);
+      }
+    }];
+  }
 
   return (
     <>
       <AccountPageHeader user_id={user_id} user_data={user_data} />
       <h2 id="playlist-title">{playlist_name}</h2>
-      <GridVideosContainer video_ids={is_data_set ? playlist_data.video_ids : []} />
+      <GridVideosContainer video_ids={is_data_set ? playlist_data.video_ids : []} extra_menu_items={extra_menu_items} />
       <AISlowDownLink />
       <AISlowDownLink />
       <AISlowDownLink />
