@@ -52,8 +52,8 @@ export default function Watch() {
   }
   let id = urlParams.get("v");
   if (!videoIsViewable(id)) {
-    // redirectTo404Page();
-    alert("Video either doesn't exist, hasn't yet finished processing, or has failed to process!");
+    redirectTo404Page();
+    // alert("Video either doesn't exist, hasn't yet finished processing, or has failed to process!");
   }
 
   //Fetch comments:
@@ -153,16 +153,11 @@ function videoIsViewable(video_id) {
   if (video_id == null) {
     return false;
   }
-  if (!videoExists) {
-    return false;
-  }
   let xhr = new XMLHttpRequest();
-  //FIX: Will always return false: 
-  xhr.open("GET", buildFullURL(`/video/is_currently_processing?v=${video_id}`), false);
+  xhr.open("GET", buildFullURL(`/video/is_viewable?v=${video_id}`), false);
   xhr.send();
   if (!isOkResponseCode(xhr.status)) {
     return false;
   }
-  let response = parseJSONTextWithBigInt(xhr.responseText);
-  return response.processing_status == 0;
+  return xhr.responseText.charCodeAt(0) == 1;
 }
