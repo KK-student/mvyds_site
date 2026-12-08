@@ -16,37 +16,32 @@ import User from '../components/User.jsx';
 import { CommentById } from '../components/Comment.jsx';
 import AccountPageHeader from '../components/AccountPageHeader.jsx';
 
-import { buildFullURL, getUrlParameters, isEmptyObject, parseJSONTextWithBigInt } from '../misc_functions.js';
-
-// class ViewType {
-//   static items = ["VIDEOS", "COMMENTS"];
-//   static VIDEOS = ViewType.items[0];
-//   static COMMENTS = ViewType.items[1];
-//
-//   static isValid(input) {
-//     return ViewType.items.includes(input);
-//   }
-// }
+import { buildFullURL, getUrlParameters, isEmptyObject, parseJSONTextWithBigInt, redirectTo404Page, isOkResponseCode } from '../misc_functions.js';
 
 function Account() {
-  // let [view_type, setViewType] = useState(ViewType.VIDEOS);
-  // let [user_data, setUserData] = useState({});
   let urlParams = getUrlParameters();
   let user_id;
   if (urlParams.has("user_id")) {
     user_id = urlParams.get("user_id");
   } else {
     user_id = "USER NOT FOUND";
-    //TODO: Redirect to 404 page. 
+    redirectTo404Page();
   }
 
   let user_id_encoded = encodeURIComponent(user_id);
   let [user_data, setUserData] = useState({});
   let is_user_data_set = !isEmptyObject(user_data);
   if (!is_user_data_set) {
-    fetch(buildFullURL(`/user/get_public_info?user_id=${user_id_encoded}`))
-      .then((resp) => resp.text())
-      .then((text) => setUserData(parseJSONTextWithBigInt(text)));
+    let api_endpoint = `/user/get_public_info?user_id=${user_id_encoded}`;
+    let xhr = new XMLHttpRequest();
+    xhr.open("GET", api_endpoint, true);
+    xhr.onload = () => {
+      if (!isOkResponseCode(xhr.status)) {
+        redirectTo404Page();
+      }
+      setUserData(parseJSONTextWithBigInt(xhr.responseText));
+    };
+    xhr.send();
   }
 
   return (

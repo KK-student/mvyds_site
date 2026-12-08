@@ -15,11 +15,17 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
-import { buildFullURL, getUrlParameters, isEmptyObject, parseJSONTextWithBigInt, getUsername, isLoggedInMyvyds, getSessionId, getUsernameSessionIdForm, parseBoolString } from '../misc_functions.js';
+import { buildFullURL, getUrlParameters, isEmptyObject, parseJSONTextWithBigInt, getUsername, isLoggedInMyvyds, getSessionId, getUsernameSessionIdForm, parseBoolString, isOkResponseCode, redirectTo404Page } from '../misc_functions.js';
 
 function AccountPlaylist() {
   let urlParameters = getUrlParameters();
-  let is_playlist_public = urlParameters.has("public") ? parseBoolString(urlParameters.get("public")) : undefined;
+  // let is_playlist_public = urlParameters.has("public") ? parseBoolString(urlParameters.get("public")) : undefined;
+  let is_playlist_public;
+  if (urlParameters.has("public")) {
+    is_playlist_public = parseBoolString(urlParameters.get("public"));
+  } else {
+    redirectTo404Page();
+  }
   let user_id;
   if (urlParameters.has("user_id")) {
     user_id = urlParameters.get("user_id");
@@ -28,35 +34,19 @@ function AccountPlaylist() {
       user_id = getUsername();
     } else {
       user_id = "USER NOT FOUND";
-      //TODO: Redirect to 404 page. 
+      redirectTo404Page();
     }
   }
-  let playlist_name = urlParameters.has("playlist_name") ? urlParameters.get("playlist_name") : "PLAYLIST NOT FOUND";
+  // let playlist_name = urlParameters.has("playlist_name") ? urlParameters.get("playlist_name") : "PLAYLIST NOT FOUND";
+  let playlist_name;
+  if (urlParameters.has("playlist_name")) {
+    playlist_name = urlParameters.get("playlist_name");
+  } else {
+    playlist_name = "PLAYLIST NOT FOUND";
+    redirectTo404Page();
+  }
 
   let user_id_encoded = encodeURIComponent(user_id);
-  // let [user_data, setUserData] = useState({});
-  // let is_user_data_set = !isEmptyObject(user_data);
-  // if (!is_user_data_set) {
-  //   fetch(buildFullURL(`/user/get_public_info?user_id=${user_id_encoded}`))
-  //     .then((resp) => resp.text())
-  //     .then((text) => setUserData(parseJSONTextWithBigInt(text)));
-  // }
-  //
-  // let [playlist_data, setPlaylistData] = useState(null);
-  // console.log("playlist_data: ");
-  // console.log(playlist_data);
-  // let is_playlist_data_set = playlist_data != null;
-  // if (!is_playlist_data_set) {
-  //   if (is_playlist_public) {
-  //     setTimeout(() => {
-  //       setPlaylistData(getPublicPlaylistInfo(user_id, playlist_name))
-  //     });
-  //   } else {
-  //     setTimeout(() => {
-  //       setPlaylistData(getPrivatePlaylistInfo(playlist_name));
-  //     });
-  //   }
-  // }
   let [page_data, setPageData] = useState(null);
   let is_data_set = page_data != null;
   if (!is_data_set) {
@@ -66,14 +56,20 @@ function AccountPlaylist() {
       let xhr = new XMLHttpRequest();
       xhr.open("GET", buildFullURL(`/user/get_public_info?user_id=${user_id_encoded}`), false);
       xhr.onload = () => {
+        if (!isOkResponseCode(xhr.status)) {
+          redirectTo404Page();
+        }
         result.user_data = parseJSONTextWithBigInt(xhr.responseText);
       };
       xhr.send();
       //Get playlist data:
+      let on_fail = () => {
+        redirectTo404Page();
+      }
       if (is_playlist_public) {
-        result.playlist_data = getPublicPlaylistInfo(user_id, playlist_name);
+        result.playlist_data = getPublicPlaylistInfo(user_id, playlist_name, on_fail);
       } else {
-        result.playlist_data = getPrivatePlaylistInfo(playlist_name);
+        result.playlist_data = getPrivatePlaylistInfo(playlist_name, on_fail);
       } 
       //Set state: 
       setPageData(result);
@@ -81,10 +77,6 @@ function AccountPlaylist() {
   }
   let user_data = is_data_set ? page_data.user_data : {};
   let playlist_data = is_data_set ? page_data.playlist_data : null;
-  console.log("user_data: ");
-  console.log(user_data);
-  console.log("playlist_data: ");
-  console.log(playlist_data);
   let extra_menu_items;
   if (isLoggedInMyvyds() && is_data_set) {
     extra_menu_items = [{

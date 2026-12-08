@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
 
-import { buildFullURL, parseJSONTextWithBigInt, jsonStringifyWithBigInt, getUsername, isLoggedInMyvyds, getSessionId, getUsernameSessionIdForm } from '../misc_functions.js';
+import { buildFullURL, parseJSONTextWithBigInt, jsonStringifyWithBigInt, getUsername, isLoggedInMyvyds, getSessionId, getUsernameSessionIdForm, isOkResponseCode } from '../misc_functions.js';
 
 export default function PlaylistCell({ user_id, name, is_public, viewing_own = false }) {
   let user_id_encoded = encodeURIComponent(user_id);
@@ -68,24 +68,32 @@ export default function PlaylistCell({ user_id, name, is_public, viewing_own = f
   );
 }
 
-export function getPublicPlaylistInfo(user_id, playlist_name) {
+export function getPublicPlaylistInfo(user_id, playlist_name, on_fail) {
   let result;
   let user_id_encoded = encodeURIComponent(user_id);
   let playlist_name_encoded = encodeURIComponent(playlist_name);
   let xhr = new XMLHttpRequest();
   xhr.open("GET", buildFullURL(`/user/get_public_playlist?user_id=${user_id_encoded}&playlist_name=${playlist_name_encoded}`), false);
   xhr.onload = () => {
+    if (on_fail != undefined && !isOkResponseCode(xhr.status)) {
+      on_fail(xhr.status);
+      return;
+    }
     result = parseJSONTextWithBigInt(xhr.responseText);
   };
   xhr.send();
   return result;
 }
 
-export function getPrivatePlaylistInfo(playlist_name) {
+export function getPrivatePlaylistInfo(playlist_name, on_fail) {
   let result;
   let xhr = new XMLHttpRequest();
   xhr.open("POST", buildFullURL(`/user/get_personal_playlist`), false);
   xhr.onload = () => {
+    if (on_fail != undefined && !isOkResponseCode(xhr.status)) {
+      on_fail(xhr.status);
+      return;
+    }
     result = parseJSONTextWithBigInt(xhr.responseText);
   };
   let form = getUsernameSessionIdForm();

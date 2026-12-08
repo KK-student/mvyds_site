@@ -7,7 +7,7 @@ import { getAllUserPlaylists, getUserPublicPlaylists } from './PlaylistCell.jsx'
 
 import { parseJSONTextWithBigInt, jsonStringifyWithBigInt, buildFullURL, isLoggedInMyvyds, randomUInt, getUsernameSessionIdForm } from '../misc_functions.js';
 
-export default function VideoCell({id, extra_menu_items}) {
+export default function VideoCell({id, extra_menu_items = []}) {
   let [videoBasicInfo, setVideoBasicInfo] = useState(undefined);
   if (videoBasicInfo == undefined) {
     console.log("Fetching video for video with id: " + id);

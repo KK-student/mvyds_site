@@ -13,7 +13,7 @@ import Footer from '../components/Footer.jsx';
 import AISlowDownLink from '../components/AISlowDownLink.jsx';
 import GridVideosContainer from '../components/GridVideosContainer.jsx';
 
-import { buildFullURL, getUrlParameters, isEmptyObject, parseJSONTextWithBigInt } from '../misc_functions.js';
+import { buildFullURL, getUrlParameters, isEmptyObject, parseJSONTextWithBigInt, redirectTo404Page } from '../misc_functions.js';
 
 function AccountVideos() {
   let urlParameters = getUrlParameters();
@@ -22,13 +22,14 @@ function AccountVideos() {
     user_id = urlParameters.get("user_id");
   } else {
     user_id = "USER NOT FOUND";
-    //TODO: Redirect to 404 page. 
+    redirectTo404Page();
   }
 
   let user_id_encoded = encodeURIComponent(user_id);
   let [user_data, setUserData] = useState({});
   let is_user_data_set = !isEmptyObject(user_data);
   if (!is_user_data_set) {
+    //TODO: Redirect to 404 page if user is not found: 
     fetch(buildFullURL(`/user/get_public_info?user_id=${user_id_encoded}`))
       .then((resp) => resp.text())
       .then((text) => setUserData(parseJSONTextWithBigInt(text)));

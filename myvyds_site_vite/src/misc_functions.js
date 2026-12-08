@@ -233,3 +233,21 @@ export function randomUInt() {
   return Math.floor(Math.random() * Number.MAX_SAFE_INTEGER);
 }
 
+export function isOkResponseCode(code) {
+  return code >= 200 && code < 300;
+}
+
+export function redirectToPage(url) {
+  window.location.href = url;
+}
+
+export function redirectTo404Page() {
+  redirectToPage("/404.html");
+}
+
+export function redirectIfNotOk(status_code) {
+  if (!isOkResponseCode(status_code)) {
+    redirectTo404Page();
+  }
+}
+

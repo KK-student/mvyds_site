@@ -7,7 +7,7 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
-import { parseJSONTextWithBigInt, buildFullURL, getUrlParameters } from '../misc_functions.js';
+import { parseJSONTextWithBigInt, buildFullURL, getUrlParameters, redirectIfNotOk, redirectTo404Page, isOkResponseCode } from '../misc_functions.js';
 
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
@@ -47,7 +47,14 @@ function exists_more_comments(comment_pages, video_id) {
 
 export default function Watch() {
   let urlParams = getUrlParameters();
+  if (!urlParams.has("v")) {
+    redirectTo404Page();
+  }
   let id = urlParams.get("v");
+  if (!videoIsViewable(id)) {
+    // redirectTo404Page();
+    alert("Video either doesn't exist, hasn't yet finished processing, or has failed to process!");
+  }
 
   //Fetch comments:
   let [videoCommentPages, setVideoCommentPages] = useState([]);
@@ -130,4 +137,32 @@ function ExternalScript({ scriptFile }) {
   }, []);
 
   return <div id="widget-container" />;
+}
+
+function videoExists(video_id) {
+  if (video_id == null) {
+    return false;
+  }
+  let xhr = new XMLHttpRequest();
+  xhr.open("GET", buildFullURL(`/video/basic_info?v=${video_id}`), false);
+  xhr.send();
+  return isOkResponseCode(xhr.status);
+}
+
+function videoIsViewable(video_id) {
+  if (video_id == null) {
+    return false;
+  }
+  if (!videoExists) {
+    return false;
+  }
+  let xhr = new XMLHttpRequest();
+  //FIX: Will always return false: 
+  xhr.open("GET", buildFullURL(`/video/is_currently_processing?v=${video_id}`), false);
+  xhr.send();
+  if (!isOkResponseCode(xhr.status)) {
+    return false;
+  }
+  let response = parseJSONTextWithBigInt(xhr.responseText);
+  return response.processing_status == 0;
 }
