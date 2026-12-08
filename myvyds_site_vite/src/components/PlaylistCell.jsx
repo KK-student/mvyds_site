@@ -94,3 +94,30 @@ export function getPrivatePlaylistInfo(playlist_name) {
 
   return result;
 }
+
+export function getAllUserPlaylists() {
+  let result;
+  let xhr = new XMLHttpRequest();
+  xhr.open("POST", buildFullURL(`/user/get_playlist_names`), false);
+  xhr.onload = () => {
+    result = parseJSONTextWithBigInt(xhr.responseText);
+  };
+  let form = getUsernameSessionIdForm();
+  xhr.send(form);
+
+  return result;
+}
+
+export function getUserPublicPlaylists(user_id) {
+  let result;
+  let user_id_encoded = encodeURIComponent(user_id);
+  let xhr = new XMLHttpRequest();
+  xhr.open("POST", buildFullURL(`/user/get_public_playlist_names?user_id=${user_id_encoded}`), false);
+  xhr.onload = () => {
+    result = parseJSONTextWithBigInt(xhr.responseText);
+  };
+  let form = getUsernameSessionIdForm();
+  xhr.send(form);
+
+  return result;
+}

@@ -42,6 +42,12 @@ export function parseJSONTextWithBigInt(text) {
   });
 }
 
+export function jsonStringifyWithBigInt(data) {
+  return JSON.stringify(data, (key, value) =>
+    typeof value === "bigint" ? JSON.rawJSON(value.toString()) : value,
+  );
+}
+
 export function getUrlParameters() {
   const queryString = window.location.search;
   return new URLSearchParams(queryString);
@@ -221,5 +227,9 @@ export function parseBoolString(input) {
   } else {
     return undefined;
   }
+}
+
+export function randomUInt() {
+  return Math.floor(Math.random() * Number.MAX_SAFE_INTEGER);
 }
 
