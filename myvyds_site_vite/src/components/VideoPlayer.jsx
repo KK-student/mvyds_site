@@ -6,7 +6,8 @@ import ShakaPlayer from 'shaka-player-react';
 import '../css/shaka-player-custom.css';
 import '../css/shaka-player-custom-fonts.css';
 
-import VideoCell from './VideoCell.jsx';
+// import VideoCell from './VideoCell.jsx';
+import { VideoLikeDislikeButtons } from '../components/LikeDislikeButtons.jsx';
 
 import BodiedScriptTag from './ScriptTag.jsx';
 
@@ -45,10 +46,10 @@ export default function VideoPlayer({ id }) {
     <>
       <div className="video-player">
         <div className="video-player-header">
-          {/* <video id="video-player-tag" data-dashjs-player controls src={video_source} poster={buildFullURL("/video/thumbnail_image?v=" + id)}/> */}
           <MyShakaPlayer src={video_source} thumbnail_image={buildFullURL("/video/thumbnail_image?v=" + id)} />
           <p className="video-player-author">{author}</p>
           <p className="video-player-title">{title}</p>
+          <VideoLikeDislikeButtons video_id={id} />
         </div>
         <p className="video-player-description">{description}</p>
       </div>

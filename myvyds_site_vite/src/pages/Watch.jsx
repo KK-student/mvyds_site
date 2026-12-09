@@ -53,7 +53,6 @@ export default function Watch() {
   let id = urlParams.get("v");
   if (!videoIsViewable(id)) {
     redirectTo404Page();
-    // alert("Video either doesn't exist, hasn't yet finished processing, or has failed to process!");
   }
 
   //Fetch comments:
@@ -88,7 +87,6 @@ export default function Watch() {
     }
     let clone_clone = structuredClone(videoCommentPagesClone);
     setVideoCommentPages(clone_clone);
-    console.log("Current number of comment pages: " + videoCommentPagesClone.length);
   });
 
   let has_more_comments = exists_more_comments(videoCommentPages, id);
@@ -116,7 +114,6 @@ export default function Watch() {
       <CommentContainer comments={get_all_comments_from_pages(videoCommentPages)} />
       { has_more_comments ? <button type="button" className="get-more-comments-button" onClick={(e) => {
         e.preventDefault();
-        console.log("Getting more comments");
         setWantedNumCommPages(wantedNumCommPages + 1);
       }} >More comments</button> : null }
       <Footer />
