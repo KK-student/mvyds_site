@@ -125,24 +125,40 @@ export function VideoLikeDislikeButtons({ video_id }) {
     setUserLikedVideos(undefined);
     setUserDislikedVideos(undefined);
   }
-  let onClickLike = () => {
-    //TODO: Like the video:
-    console.log(`Clicked the like button for the video with the video_id: ${video_id}`);
+  let likeVideo = (vid_id) => {
     let xhr = new XMLHttpRequest();
-    let endpoint_url = `/video/like?v=${video_id}`;
+    let endpoint_url = `/video/like?v=${vid_id}`;
     xhr.open("POST", buildFullURL(endpoint_url), false);
     xhr.send(getUsernameSessionIdForm());
     if (!isOkResponseCode(xhr.status)) {
       let username = getUsername();
       let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
-      console.error(`Error: Failed to like the specified video (endpoint_url = "${endpoint_url}", video_id = ${video_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
+      console.error(`Error: Failed to like the specified video (endpoint_url = "${endpoint_url}", video_id = ${vid_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
     }
+  };
+  let dislikeVideo = (vid_id) => {
+    let xhr = new XMLHttpRequest();
+    let endpoint_url = `/video/dislike?v=${video_id}`;
+    xhr.open("POST", buildFullURL(endpoint_url), false);
+    xhr.send(getUsernameSessionIdForm());
+    if (!isOkResponseCode(xhr.status)) {
+      let username = getUsername();
+      let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
+      console.error(`Error: Failed to dislike the specified video (endpoint_url = "${endpoint_url}", video_id = ${video_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
+    }
+  };
+  let onClickLike = () => {
+    //Like the video: 
+    console.log(`Clicked the like button for the video with the video_id: ${video_id}`);
+    likeVideo(video_id);
 
     forceRerenderAndRefetch();
   };
   let onClickDislike = () => {
-    //TODO: Dislike the video: 
+    //Dislike the video: 
     console.log(`Clicked the dislike button for the video with the video_id: ${video_id}`);
+    dislikeVideo(video_id);
+
     forceRerenderAndRefetch();
   };
 
