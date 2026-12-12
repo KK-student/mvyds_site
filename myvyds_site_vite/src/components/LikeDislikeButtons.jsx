@@ -201,3 +201,181 @@ export function VideoLikeDislikeButtons({ video_id }) {
   );
 }
 
+export function CommentLikeDislikeButtons({ comment_id }) {
+  let is_logged_in = isLoggedInMyvyds();
+  let user_id = is_logged_in ? getUsername() : undefined;
+
+  //Get vote data: 
+  let [vote_data, setVoteData] = useState(undefined);
+  let is_vote_data_set = vote_data != undefined;
+  let num_likes;
+  let num_dislikes;
+  if (is_vote_data_set) {
+    num_likes = vote_data.num_likes;
+    num_dislikes = vote_data.num_dislikes;
+  } else {
+    num_likes = 0;
+    num_dislikes = 0;
+
+    {
+      //Fetch vote data:
+      console.log(`Getting vote data for the comment with the comment_id: ${comment_id}`);
+      let xhr = new XMLHttpRequest();
+      let endpoint_url = `/comment/get_votes?comment_id=${comment_id}`;
+      xhr.open("GET", buildFullURL(endpoint_url), true);
+      xhr.onload = () => {
+        if (!isOkResponseCode(xhr.status)) {
+          console.error(`Error: Failed to get like/dislike data from API server (endpoint_url = "${endpoint_url}", xhr.status = ${xhr.status}). `);
+          return;
+        }
+        setVoteData(parseJSONTextWithBigInt(xhr.responseText));
+      };
+      xhr.send();
+    }
+  }
+
+  //Get user's liked and disliked comments: 
+  let [user_lc, setUserLikedComments] = useState(undefined);
+  let [user_dc, setUserDislikedComments] = useState(undefined);
+  let is_user_lc_set = user_lc != undefined;
+  let is_user_dc_set = user_dc != undefined;
+  let liked;
+  let disliked;
+
+  if (is_user_lc_set) {
+    liked = user_lc.liked_comments.indexOf(BigInt.asUintN(64, BigInt(comment_id))) >= 0;
+  } else {
+    liked = false;
+
+    if (is_logged_in) {
+      //Fetch user's liked comments: 
+      console.log(`Getting the current user's list of liked comments. `);
+      console.error("Not yet implemented!");
+      // let xhr = new XMLHttpRequest();
+      // let endpoint_url = `/user/get_liked_comments`;
+      // xhr.open("POST", buildFullURL(endpoint_url), true);
+      // xhr.onload = () => {
+      //   if (!isOkResponseCode(xhr.status)) {
+      //     let username = getUsername();
+      //     let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
+      //     console.error(`Error: Failed to get user's comment like data from API server (endpoint_url = "${endpoint_url}", xhr.status = ${xhr.status}), username = "${username}", session_id defined: ${session_id_defined}. `);
+      //     return;
+      //   }
+      //   setUserLikedComments(parseJSONTextWithBigInt(xhr.responseText));
+      // };
+      // xhr.send(getUsernameSessionIdForm());
+    }
+  }
+
+  if (is_user_dc_set) {
+    disliked = user_dc.disliked_comments.indexOf(BigInt.asUintN(64, BigInt(comment_id))) >= 0;
+  } else {
+    disliked = false;
+
+    if (is_logged_in) {
+      //Fetch user's disliked comments: 
+      console.log(`Getting the current user's list of disliked comments. `);
+      console.error("Not implemented!");
+      // let xhr = new XMLHttpRequest();
+      // let endpoint_url = `/user/get_disliked_comments`;
+      // xhr.open("POST", buildFullURL(endpoint_url), true);
+      // xhr.onload = () => {
+      //   if (!isOkResponseCode(xhr.status)) {
+      //     let username = getUsername();
+      //     let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
+      //     console.error(`Error: Failed to get user's comment dislike data from API server (endpoint_url = "${endpoint_url}", xhr.status = ${xhr.status}), username = "${username}", session_id defined: ${session_id_defined}. `);
+      //     return;
+      //   }
+      //   setUserDislikedComments(parseJSONTextWithBigInt(xhr.responseText));
+      // };
+      // xhr.send(getUsernameSessionIdForm());
+    }
+  }
+
+  let forceRerenderAndRefetch = () => {
+    //Force the rerender of the component and the refetching of the vote data and list of user's liked and disliked comments. 
+    console.log(`Forcing rerender and refetch of data for the commentLikeDislikeButtons component (comment_id = ${comment_id}). `);
+    setVoteData(undefined);
+    setUserLikedComments(undefined);
+    setUserDislikedComments(undefined);
+  }
+  let likeComment = (vid_id) => {
+    console.error("Not yet implemented!");
+    // let xhr = new XMLHttpRequest();
+    // let endpoint_url = `/comment/like?v=${vid_id}`;
+    // xhr.open("POST", buildFullURL(endpoint_url), false);
+    // xhr.send(getUsernameSessionIdForm());
+    // if (!isOkResponseCode(xhr.status)) {
+    //   let username = getUsername();
+    //   let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
+    //   console.error(`Error: Failed to like the specified comment (endpoint_url = "${endpoint_url}", comment_id = ${vid_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
+    // }
+  };
+  let dislikeComment = (vid_id) => {
+    console.error("Not yet implemented!");
+    // let xhr = new XMLHttpRequest();
+    // let endpoint_url = `/comment/dislike?v=${vid_id}`;
+    // xhr.open("POST", buildFullURL(endpoint_url), false);
+    // xhr.send(getUsernameSessionIdForm());
+    // if (!isOkResponseCode(xhr.status)) {
+    //   let username = getUsername();
+    //   let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
+    //   console.error(`Error: Failed to dislike the specified comment (endpoint_url = "${endpoint_url}", comment_id = ${vid_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
+    // }
+  };
+  let unlikeComment = (vid_id) => {
+    console.error("Not yet implemented!");
+    // let xhr = new XMLHttpRequest();
+    // let endpoint_url = `/comment/unlike?v=${vid_id}`;
+    // xhr.open("POST", buildFullURL(endpoint_url), false);
+    // xhr.send(getUsernameSessionIdForm());
+    // if (!isOkResponseCode(xhr.status)) {
+    //   let username = getUsername();
+    //   let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
+    //   console.error(`Error: Failed to unlike the specified comment (endpoint_url = "${endpoint_url}", comment_id = ${vid_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
+    // }
+  };
+  let undislikeComment = (vid_id) => {
+    console.error("Not yet implemented!");
+    // let xhr = new XMLHttpRequest();
+    // let endpoint_url = `/comment/undislike?v=${vid_id}`;
+    // xhr.open("POST", buildFullURL(endpoint_url), false);
+    // xhr.send(getUsernameSessionIdForm());
+    // if (!isOkResponseCode(xhr.status)) {
+    //   let username = getUsername();
+    //   let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
+    //   console.error(`Error: Failed to undislike the specified comment (endpoint_url = "${endpoint_url}", comment_id = ${vid_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
+    // }
+  };
+  let onClickLike = () => {
+    console.log(`Clicked the like button for the comment with the comment_id: ${comment_id}`);
+    if (!liked) {
+      //Like the comment: 
+      likeComment(comment_id);
+    } else {
+      //Remove the like for the comment: 
+      unlikeComment(comment_id);
+    }
+
+    forceRerenderAndRefetch();
+  };
+  let onClickDislike = () => {
+    console.log(`Clicked the dislike button for the comment with the comment_id: ${comment_id}`);
+    if (!disliked) {
+      //Dislike the comment: 
+      dislikeComment(comment_id);
+    } else {
+      //Remove the dislike for the comment: 
+      undislikeComment(comment_id);
+    }
+
+    forceRerenderAndRefetch();
+  };
+
+  return (
+    <>
+      <LikeDislikeButtons is_logged_in={is_logged_in} num_likes={num_likes} num_dislikes={num_dislikes} liked={liked} disliked={disliked} onClickLike={onClickLike} onClickDislike={onClickDislike} />
+    </>
+  );
+}
+
