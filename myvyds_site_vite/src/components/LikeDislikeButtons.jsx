@@ -138,26 +138,58 @@ export function VideoLikeDislikeButtons({ video_id }) {
   };
   let dislikeVideo = (vid_id) => {
     let xhr = new XMLHttpRequest();
-    let endpoint_url = `/video/dislike?v=${video_id}`;
+    let endpoint_url = `/video/dislike?v=${vid_id}`;
     xhr.open("POST", buildFullURL(endpoint_url), false);
     xhr.send(getUsernameSessionIdForm());
     if (!isOkResponseCode(xhr.status)) {
       let username = getUsername();
       let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
-      console.error(`Error: Failed to dislike the specified video (endpoint_url = "${endpoint_url}", video_id = ${video_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
+      console.error(`Error: Failed to dislike the specified video (endpoint_url = "${endpoint_url}", video_id = ${vid_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
+    }
+  };
+  let unlikeVideo = (vid_id) => {
+    let xhr = new XMLHttpRequest();
+    let endpoint_url = `/video/unlike?v=${vid_id}`;
+    xhr.open("POST", buildFullURL(endpoint_url), false);
+    xhr.send(getUsernameSessionIdForm());
+    if (!isOkResponseCode(xhr.status)) {
+      let username = getUsername();
+      let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
+      console.error(`Error: Failed to unlike the specified video (endpoint_url = "${endpoint_url}", video_id = ${vid_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
+    }
+  };
+  let undislikeVideo = (vid_id) => {
+    let xhr = new XMLHttpRequest();
+    let endpoint_url = `/video/undislike?v=${vid_id}`;
+    xhr.open("POST", buildFullURL(endpoint_url), false);
+    xhr.send(getUsernameSessionIdForm());
+    if (!isOkResponseCode(xhr.status)) {
+      let username = getUsername();
+      let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
+      console.error(`Error: Failed to undislike the specified video (endpoint_url = "${endpoint_url}", video_id = ${vid_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
     }
   };
   let onClickLike = () => {
-    //Like the video: 
     console.log(`Clicked the like button for the video with the video_id: ${video_id}`);
-    likeVideo(video_id);
+    if (!liked) {
+      //Like the video: 
+      likeVideo(video_id);
+    } else {
+      //Remove the like for the video: 
+      unlikeVideo(video_id);
+    }
 
     forceRerenderAndRefetch();
   };
   let onClickDislike = () => {
-    //Dislike the video: 
     console.log(`Clicked the dislike button for the video with the video_id: ${video_id}`);
-    dislikeVideo(video_id);
+    if (!disliked) {
+      //Dislike the video: 
+      dislikeVideo(video_id);
+    } else {
+      //Remove the dislike for the video: 
+      undislikeVideo(video_id);
+    }
 
     forceRerenderAndRefetch();
   };
