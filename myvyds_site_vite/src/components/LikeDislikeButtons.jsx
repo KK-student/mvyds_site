@@ -298,40 +298,38 @@ export function CommentLikeDislikeButtons({ comment_id }) {
     setUserLikedComments(undefined);
     setUserDislikedComments(undefined);
   }
-  let likeComment = (vid_id) => {
+  let likeComment = (comm_id) => {
     let xhr = new XMLHttpRequest();
-    let endpoint_url = `/comment/like?comment_id=${vid_id}`;
+    let endpoint_url = `/comment/like?comment_id=${comm_id}`;
     xhr.open("POST", buildFullURL(endpoint_url), false);
     xhr.send(getUsernameSessionIdForm());
     if (!isOkResponseCode(xhr.status)) {
       let username = getUsername();
       let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
-      console.error(`Error: Failed to like the specified comment (endpoint_url = "${endpoint_url}", comment_id = ${vid_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
+      console.error(`Error: Failed to like the specified comment (endpoint_url = "${endpoint_url}", comment_id = ${comm_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
     }
   };
-  let dislikeComment = (vid_id) => {
-    console.error("Not yet implemented!");
-    // let xhr = new XMLHttpRequest();
-    // let endpoint_url = `/comment/dislike?v=${vid_id}`;
-    // xhr.open("POST", buildFullURL(endpoint_url), false);
-    // xhr.send(getUsernameSessionIdForm());
-    // if (!isOkResponseCode(xhr.status)) {
-    //   let username = getUsername();
-    //   let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
-    //   console.error(`Error: Failed to dislike the specified comment (endpoint_url = "${endpoint_url}", comment_id = ${vid_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
-    // }
+  let dislikeComment = (comm_id) => {
+    let xhr = new XMLHttpRequest();
+    let endpoint_url = `/comment/dislike?comment_id=${comm_id}`;
+    xhr.open("POST", buildFullURL(endpoint_url), false);
+    xhr.send(getUsernameSessionIdForm());
+    if (!isOkResponseCode(xhr.status)) {
+      let username = getUsername();
+      let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
+      console.error(`Error: Failed to dislike the specified comment (endpoint_url = "${endpoint_url}", comment_id = ${comm_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
+    }
   };
-  let unlikeComment = (vid_id) => {
-    console.error("Not yet implemented!");
-    // let xhr = new XMLHttpRequest();
-    // let endpoint_url = `/comment/unlike?v=${vid_id}`;
-    // xhr.open("POST", buildFullURL(endpoint_url), false);
-    // xhr.send(getUsernameSessionIdForm());
-    // if (!isOkResponseCode(xhr.status)) {
-    //   let username = getUsername();
-    //   let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
-    //   console.error(`Error: Failed to unlike the specified comment (endpoint_url = "${endpoint_url}", comment_id = ${vid_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
-    // }
+  let unlikeComment = (comm_id) => {
+    let xhr = new XMLHttpRequest();
+    let endpoint_url = `/comment/unlike?comment_id=${comm_id}`;
+    xhr.open("POST", buildFullURL(endpoint_url), false);
+    xhr.send(getUsernameSessionIdForm());
+    if (!isOkResponseCode(xhr.status)) {
+      let username = getUsername();
+      let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
+      console.error(`Error: Failed to unlike the specified comment (endpoint_url = "${endpoint_url}", comment_id = ${comm_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
+    }
   };
   let undislikeComment = (vid_id) => {
     console.error("Not yet implemented!");
