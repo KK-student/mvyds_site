@@ -5,7 +5,7 @@ export default function CommentContainer({ comments, show_video = false, video_i
   let comments_react = [];
   for (let comment_data_key of Object.keys(comments)) {
     let comment_data = comments[comment_data_key];
-    console.log("Comment data: ");
+    console.log("Comment data (CommentContainer): ");
     console.log(comment_data);
     comments_react.push(<Comment {...comment_data} show_video={show_video} video_id={video_id} />);
   }

@@ -1,10 +1,11 @@
 import { useState } from 'react';
 
 import CommentContainer from './CommentContainer.jsx';
+import { CommentLikeDislikeButtons } from './LikeDislikeButtons.jsx';
 
 import { buildFullURL, isEmptyObject, parseJSONTextWithBigInt } from '../misc_functions.js';
 
-export default function Comment({ author, text, creation_time, replies, show_video = false, video_id }) {
+export default function Comment({ author, text, creation_time, replies, show_video = false, video_id, comment_id }) {
   let [showReplies, setShowReplies] = useState(false);
 
   let replies_button = <button className="show-hide-replies-button" type="button" onClick={(e) => {
@@ -33,6 +34,7 @@ export default function Comment({ author, text, creation_time, replies, show_vid
             <p className="comment-text">{text}</p>
           </div>
         </div>
+        {comment_id != undefined ? <CommentLikeDislikeButtons comment_id={comment_id}/> : null}
         { !isEmptyObject(replies) ? replies_button : null }
         <CommentContainer comments={showReplies ? replies : {}} show_video={show_video} video_id={video_id} />
       </div>
@@ -55,7 +57,7 @@ export function CommentById({ comment_id, show_video = false }) {
     let replies = comment_data.replies;
     return (
       <>
-        <Comment author={author} text={text} creation_time={creation_time} replies={replies} video_id={comment_data.video_id} show_video={show_video}/>
+        <Comment author={author} text={text} creation_time={creation_time} replies={replies} video_id={comment_data.video_id} show_video={show_video} comment_id={comment_id} />
       </>
     );
   } else {

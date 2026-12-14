@@ -22,6 +22,7 @@ function get_all_comments_from_pages(comment_pages) {
   for (let page of comment_pages) {
     for (let comment_id of Object.keys(page)) {
       result[comment_id] = page[comment_id];
+      result[comment_id].comment_id = comment_id;
     }
   }
 
@@ -34,7 +35,7 @@ function exists_more_comments(comment_pages, video_id) {
   let comment_page_url = buildFullURL("/video/get_comments_page?v=" + video_id + "&page_index=" + comment_pages.length);
   xhr.open("GET", comment_page_url, false);
   xhr.onload = () => {
-    if (!(xhr.status >= 200 && xhr.status < 300)) {
+    if (!isOkResponseCode(xhr.status)) {
       result = false;
     }
   };
