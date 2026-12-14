@@ -331,17 +331,16 @@ export function CommentLikeDislikeButtons({ comment_id }) {
       console.error(`Error: Failed to unlike the specified comment (endpoint_url = "${endpoint_url}", comment_id = ${comm_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
     }
   };
-  let undislikeComment = (vid_id) => {
-    console.error("Not yet implemented!");
-    // let xhr = new XMLHttpRequest();
-    // let endpoint_url = `/comment/undislike?v=${vid_id}`;
-    // xhr.open("POST", buildFullURL(endpoint_url), false);
-    // xhr.send(getUsernameSessionIdForm());
-    // if (!isOkResponseCode(xhr.status)) {
-    //   let username = getUsername();
-    //   let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
-    //   console.error(`Error: Failed to undislike the specified comment (endpoint_url = "${endpoint_url}", comment_id = ${vid_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
-    // }
+  let undislikeComment = (comm_id) => {
+    let xhr = new XMLHttpRequest();
+    let endpoint_url = `/comment/undislike?comment_id=${comm_id}`;
+    xhr.open("POST", buildFullURL(endpoint_url), false);
+    xhr.send(getUsernameSessionIdForm());
+    if (!isOkResponseCode(xhr.status)) {
+      let username = getUsername();
+      let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
+      console.error(`Error: Failed to undislike the specified comment (endpoint_url = "${endpoint_url}", comment_id = ${comm_id}, username = ${username}, session_id defined: ${session_id_defined}). `);
+    }
   };
   let onClickLike = () => {
     console.log(`Clicked the like button for the comment with the comment_id: ${comment_id}`);
