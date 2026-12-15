@@ -7,16 +7,15 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
-import { parseJSONTextWithBigInt, buildFullURL, getUrlParameters, redirectIfNotOk, redirectTo404Page, isOkResponseCode } from '../misc_functions.js';
+import { parseJSONTextWithBigInt, buildFullURL, getUrlParameters, redirectTo404Page, isOkResponseCode } from '../misc_functions.js';
 
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import Searchbar from '../components/Searchbar.jsx';
 import AISlowDownLink from '../components/AISlowDownLink.jsx';
-import VideoCell from '../components/VideoCell.jsx';
 import VideoPlayer from '../components/VideoPlayer.jsx';
 import CommentContainer from '../components/CommentContainer.jsx';
-import { VideoReplyButton } from '../components/reply_button.jsx';
+import { VideoReplyButton } from '../components/ReplyButton.jsx';
 
 function get_all_comments_from_pages(comment_pages) {
   let setCommentIDsRecursive = (comment_page) => {
