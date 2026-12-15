@@ -1,6 +1,6 @@
 import ReplyButton from './ReplyButton.jsx';
 
-import isLoggedInMyvyds from '../../misc_functions.js';
+import { isLoggedInMyvyds } from '../../misc_functions.js';
 
 export default function CommentReplyButton({ showFormFunction, is_form_shown = false }) {
   return (

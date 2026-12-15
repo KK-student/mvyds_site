@@ -6,7 +6,7 @@ export default function VideoReplyButton({ video_id }) {
   const textbox_tag_name = "reply-text";
   return (
     <>
-      <form className="video-reply-form" id={`video-${video_id}-reply-form`} onSubmit={(e) => {
+      <form className="reply-form video-reply-form" id={`video-${video_id}-reply-form`} onSubmit={(e) => {
         e.preventDefault();
         //Parse form data: 
         console.log("Reply button clicked!");
@@ -29,7 +29,7 @@ export default function VideoReplyButton({ video_id }) {
         if (!isOkResponseCode(xhr.status)) {
           let username = getUsername();
           let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
-          console.error(`Error: Failed to undislike the specified comment (endpoint_url = "${endpoint_url}", video_id = ${video_id}, username = ${username}, session_id defined: ${session_id_defined}), comment_text: "${comment_text}". `);
+          console.error(`Error: Failed to add a reply to the specified video (endpoint_url = "${endpoint_url}", video_id = ${video_id}, username = ${username}, session_id defined: ${session_id_defined}), comment_text: "${comment_text}". `);
         }
       }}>
         <textarea rows="4" name={textbox_tag_name} />

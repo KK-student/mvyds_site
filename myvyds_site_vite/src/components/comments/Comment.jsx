@@ -2,10 +2,12 @@ import { useState } from 'react';
 
 import CommentContainer from './CommentContainer.jsx';
 import { CommentLikeDislikeButtons } from '../LikeDislikeButtons.jsx';
+import CommentReplyButton from '../reply_buttons/CommentReplyButton.jsx';
+import CommentReplyForm from '../reply_buttons/CommentReplyForm.jsx';
 
 import { buildFullURL, isEmptyObject, parseJSONTextWithBigInt } from '../../misc_functions.js';
 
-export default function Comment({ author, text, creation_time, replies, show_video = false, video_id, comment_id }) {
+export default function Comment({ author, text, creation_time, replies, show_video = false, video_id, comment_id, updateParentFunc }) {
   let [showReplies, setShowReplies] = useState(false);
 
   let replies_button = <button className="show-hide-replies-button" type="button" onClick={(e) => {
@@ -23,6 +25,14 @@ export default function Comment({ author, text, creation_time, replies, show_vid
       .then((text) => setVideoData(parseJSONTextWithBigInt(text)));
   }
 
+  let [show_reply_form, setShowForm] = useState(false);
+
+  let upFunc = () => {
+    if (updateParentFunc != undefined) {
+      updateParentFunc();
+    }
+  };
+
   return (
     <>
       <div className="comment">
@@ -34,15 +44,22 @@ export default function Comment({ author, text, creation_time, replies, show_vid
             <p className="comment-text">{text}</p>
           </div>
         </div>
+        <CommentReplyButton is_form_shown={show_reply_form} showFormFunction={() => {
+          setShowForm(true);
+        }} />
+        {show_reply_form ? <CommentReplyForm comment_id={comment_id} changeStateFunc={() => {
+          setShowForm(false);
+          upFunc();
+        }} /> : null}
         {comment_id != undefined ? <CommentLikeDislikeButtons comment_id={comment_id}/> : null}
         { !isEmptyObject(replies) ? replies_button : null }
-        <CommentContainer comments={showReplies ? replies : {}} show_video={show_video} video_id={video_id} />
+        <CommentContainer comments={showReplies ? replies : {}} show_video={show_video} video_id={video_id} updateParentFunc={updateParentFunc} />
       </div>
     </>
   );
 }
 
-export function CommentById({ comment_id, show_video = false }) {
+export function CommentById({ comment_id, show_video = false, updateParentFunc }) {
   let [comment_data, setCommentData] = useState({});
   let is_comment_data_set = !isEmptyObject(comment_data);
   if (!is_comment_data_set) {
@@ -57,13 +74,13 @@ export function CommentById({ comment_id, show_video = false }) {
     let replies = comment_data.replies;
     return (
       <>
-        <Comment author={author} text={text} creation_time={creation_time} replies={replies} video_id={comment_data.video_id} show_video={show_video} comment_id={comment_id} />
+        <Comment author={author} text={text} creation_time={creation_time} replies={replies} video_id={comment_data.video_id} show_video={show_video} comment_id={comment_id} updateParentFunc={updateParentFunc} />
       </>
     );
   } else {
     return (
       <>
-        <Comment author="" text="Loading..." creation_time={0} replies={{}}/>
+        <Comment author="" text="Loading..." creation_time={0} replies={{}} updateParentFunc={updateParentFunc} />
       </>
     );
   }

@@ -99,6 +99,10 @@ export default function Watch() {
 
   let has_more_comments = exists_more_comments(videoCommentPages, id);
 
+  let forceRerender = () => {
+    setVideoCommentPages([]);
+  };
+
   //Build the component: 
   return (
     <>
@@ -122,7 +126,7 @@ export default function Watch() {
       <VideoReplyButton video_id={id} />
       <AISlowDownLink />
       <AISlowDownLink />
-      <CommentContainer comments={get_all_comments_from_pages(videoCommentPages)} />
+      <CommentContainer comments={get_all_comments_from_pages(videoCommentPages)} updateParentFunc={forceRerender} />
       { has_more_comments ? <button type="button" className="get-more-comments-button" onClick={(e) => {
         e.preventDefault();
         setWantedNumCommPages(wantedNumCommPages + 1);
