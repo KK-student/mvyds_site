@@ -251,3 +251,15 @@ export function redirectIfNotOk(status_code) {
   }
 }
 
+export function findBigN(items, item) {
+  let i = 0;
+  for (let c of items) {
+    let bigC = BigInt(c);
+    if (bigC === item) {
+      return i;
+    }
+    i += 1;
+  }
+  return -1;
+}
+

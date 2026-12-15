@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { isLoggedInMyvyds, getUsername, buildFullURL, parseJSONTextWithBigInt, getUsernameSessionIdForm, isOkResponseCode, redirectToPage, getSessionId } from '../misc_functions.js';
+import { isLoggedInMyvyds, getUsername, buildFullURL, parseJSONTextWithBigInt, getUsernameSessionIdForm, isOkResponseCode, redirectToPage, getSessionId, findBigN } from '../misc_functions.js';
 
 export function LikeDislikeButtons({ is_logged_in = false, login_endpoint = "/login.html", onClickLike, onClickDislike, num_likes, num_dislikes, liked = false, disliked = false }) {
   let like_icon = liked ? '/thumbs-up-solid.svg' : '/thumbs-up-regular.svg';
@@ -71,7 +71,8 @@ export function VideoLikeDislikeButtons({ video_id }) {
   let disliked;
 
   if (is_user_lv_set) {
-    liked = user_lv.liked_videos.indexOf(BigInt.asUintN(64, BigInt(video_id))) >= 0;
+    // liked = user_lv.liked_videos.indexOf(BigInt.asUintN(64, BigInt(video_id))) >= 0;
+    liked = findBigN(user_lv.liked_videos) >= 0;
   } else {
     liked = false;
 
@@ -95,7 +96,8 @@ export function VideoLikeDislikeButtons({ video_id }) {
   }
 
   if (is_user_dv_set) {
-    disliked = user_dv.disliked_videos.indexOf(BigInt.asUintN(64, BigInt(video_id))) >= 0;
+    // disliked = user_dv.disliked_videos.indexOf(BigInt.asUintN(64, BigInt(video_id))) >= 0;
+    disliked = findBigN(user_dv.disliked_videos) >= 0;
   } else {
     disliked = false;
 
@@ -243,7 +245,8 @@ export function CommentLikeDislikeButtons({ comment_id }) {
   let disliked;
 
   if (is_user_lc_set) {
-    liked = user_lc.liked_comments.indexOf(BigInt.asUintN(64, BigInt(comment_id))) >= 0;
+    // liked = user_lc.liked_comments.indexOf(BigInt.asUintN(64, BigInt(comment_id))) >= 0;
+    liked = findBigN(user_lc.liked_comments, BigInt.asUintN(64, BigInt(comment_id))) >= 0;
   } else {
     liked = false;
 
@@ -267,7 +270,8 @@ export function CommentLikeDislikeButtons({ comment_id }) {
   }
 
   if (is_user_dc_set) {
-    disliked = user_dc.disliked_comments.indexOf(BigInt.asUintN(64, BigInt(comment_id))) >= 0;
+    // disliked = user_dc.disliked_comments.indexOf(BigInt.asUintN(64, BigInt(comment_id))) >= 0;
+    disliked = findBigN(user_dc.disliked_comments, BigInt.asUintN(64, BigInt(comment_id))) >= 0;
   } else {
     disliked = false;
 

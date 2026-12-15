@@ -18,11 +18,18 @@ import VideoPlayer from '../components/VideoPlayer.jsx';
 import CommentContainer from '../components/CommentContainer.jsx';
 
 function get_all_comments_from_pages(comment_pages) {
+  let setCommentIDsRecursive = (comment_page) => {
+    for (let comment_id of Object.keys(comment_page)) {
+      comment_page[comment_id].comment_id = comment_id;
+      setCommentIDsRecursive(comment_page[comment_id].replies);
+    }
+  };
   let result = {};
   for (let page of comment_pages) {
+    setCommentIDsRecursive(page);
     for (let comment_id of Object.keys(page)) {
       result[comment_id] = page[comment_id];
-      result[comment_id].comment_id = comment_id;
+      // result[comment_id].comment_id = comment_id;
     }
   }
 
@@ -74,7 +81,7 @@ export default function Watch() {
       let xhr = new XMLHttpRequest();
       xhr.open("GET", comment_page_url, false);
       xhr.onload = () => {
-        if (!(xhr.status >= 200 && xhr.status < 300)) {
+        if (!isOkResponseCode(xhr.status)) {
           req_error_func(i);
           return;
         }
