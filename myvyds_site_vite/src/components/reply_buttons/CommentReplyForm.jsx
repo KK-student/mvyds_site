@@ -9,9 +9,10 @@ import { buildFullURL, getUsernameSessionIdForm, isOkResponseCode, getUsername, 
  */
 export default function CommentReplyForm({ comment_id, changeStateFunc }) {
   const textbox_tag_name = "reply-text";
+  const form_element_id = `comment-${comment_id}-reply-form`;
   return (
     <>
-      <form className="reply-form comment-reply-form" id={`comment-${comment_id}-reply-form`} onSubmit={(e) => {
+      <form className="reply-form comment-reply-form" id={form_element_id} onSubmit={(e) => {
         e.preventDefault();
         //Parse form data: 
         console.log("Reply button clicked!");
@@ -41,6 +42,9 @@ export default function CommentReplyForm({ comment_id, changeStateFunc }) {
         if (changeStateFunc != undefined) {
           changeStateFunc();
         }
+
+        //Reset form: 
+        document.getElementById(form_element_id).reset();
       }}>
         <textarea rows="4" name={textbox_tag_name} />
         <ReplyButton class_names="comment-reply-form-button" check_login={false} text="Submit" />

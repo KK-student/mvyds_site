@@ -2,11 +2,12 @@ import ReplyButton from './ReplyButton.jsx';
 
 import { isLoggedInMyvyds, getUsernameSessionIdForm, isOkResponseCode, getUsername, getSessionId, buildFullURL } from '../../misc_functions.js';
 
-export default function VideoReplyButton({ video_id }) {
+export default function VideoReplyButton({ video_id, updateParentStateFunc }) {
   const textbox_tag_name = "reply-text";
+  const form_element_id = `video-${video_id}-reply-form`;
   return (
     <>
-      <form className="reply-form video-reply-form" id={`video-${video_id}-reply-form`} onSubmit={(e) => {
+      <form className="reply-form video-reply-form" id={form_element_id} onSubmit={(e) => {
         e.preventDefault();
         //Parse form data: 
         console.log("Reply button clicked!");
@@ -31,6 +32,14 @@ export default function VideoReplyButton({ video_id }) {
           let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
           console.error(`Error: Failed to add a reply to the specified video (endpoint_url = "${endpoint_url}", video_id = ${video_id}, username = ${username}, session_id defined: ${session_id_defined}), comment_text: "${comment_text}". `);
         }
+
+        //Update state of parent component: 
+        if (updateParentStateFunc != undefined) {
+          updateParentStateFunc();
+        }
+
+        //Reset form: 
+        document.getElementById(form_element_id).reset();
       }}>
         <textarea rows="4" name={textbox_tag_name} />
         <ReplyButton class_names="video-reply-button" check_login={true} isLoggedInCheckerFunc={isLoggedInMyvyds} />

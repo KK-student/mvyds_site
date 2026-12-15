@@ -123,7 +123,7 @@ export default function Watch() {
       <AISlowDownLink />
       <VideoPlayer id={id} />
       <AISlowDownLink />
-      <VideoReplyButton video_id={id} />
+      <VideoReplyButton video_id={id} updateParentStateFunc={forceRerender} />
       <AISlowDownLink />
       <AISlowDownLink />
       <CommentContainer comments={get_all_comments_from_pages(videoCommentPages)} updateParentFunc={forceRerender} />
