@@ -1,28 +1,8 @@
-// import { useState } from 'react';
-//
-import { LOGIN_URL } from '../global_constants.js';
+import ReplyButton from './ReplyButton.jsx';
 
-import { redirectToPage, isLoggedInMyvyds, getUsernameSessionIdForm, isOkResponseCode, getUsername, getSessionId, buildFullURL } from '../misc_functions.js';
+import { isLoggedInMyvyds, getUsernameSessionIdForm, isOkResponseCode, getUsername, getSessionId, buildFullURL } from '../../misc_functions.js';
 
-export function ReplyButton({ onClickReply, button_options, class_names, check_login = false, isLoggedInCheckerFunc, login_url = LOGIN_URL }) {
-  return (
-    <>
-      <button className={`reply-button ${class_names}`} {...button_options} onClick={(e) => {
-        if (check_login && !isLoggedInCheckerFunc()) {
-          e.preventDefault();
-          redirectToPage(login_url);
-          return;
-        }
-        if (onClickReply != undefined) {
-          e.preventDefault();
-          onClickReply(e);
-        }
-      }}>Reply</button>
-    </>
-  );
-}
-
-export function VideoReplyButton({ video_id }) {
+export default function VideoReplyButton({ video_id }) {
   const textbox_tag_name = "reply-text";
   return (
     <>
@@ -53,7 +33,7 @@ export function VideoReplyButton({ video_id }) {
         }
       }}>
         <textarea rows="4" name={textbox_tag_name} />
-        <ReplyButton button_options={{type: "submit"}} class_names="video-reply-button" check_login={true} isLoggedInCheckerFunc={isLoggedInMyvyds} />
+        <ReplyButton class_names="video-reply-button" check_login={true} isLoggedInCheckerFunc={isLoggedInMyvyds} />
       </form>
     </>
   );

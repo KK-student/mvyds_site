@@ -13,7 +13,7 @@ import Searchbar from '../components/Searchbar.jsx';
 import AISlowDownLink from '../components/AISlowDownLink.jsx';
 import VideoCell from '../components/VideoCell.jsx';
 import User from '../components/User.jsx';
-import { CommentById } from '../components/Comment.jsx';
+import { CommentById } from '../components/comments/Comment.jsx';
 import AccountPageHeader from '../components/AccountPageHeader.jsx';
 
 import { buildFullURL, getUrlParameters, isEmptyObject, parseJSONTextWithBigInt, redirectTo404Page, isOkResponseCode } from '../misc_functions.js';

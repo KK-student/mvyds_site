@@ -14,8 +14,8 @@ import Footer from '../components/Footer.jsx';
 import Searchbar from '../components/Searchbar.jsx';
 import AISlowDownLink from '../components/AISlowDownLink.jsx';
 import VideoPlayer from '../components/VideoPlayer.jsx';
-import CommentContainer from '../components/CommentContainer.jsx';
-import { VideoReplyButton } from '../components/ReplyButton.jsx';
+import CommentContainer from '../components/comments/CommentContainer.jsx';
+import VideoReplyButton from '../components/reply_buttons/VideoReplyButton.jsx';
 
 function get_all_comments_from_pages(comment_pages) {
   let setCommentIDsRecursive = (comment_page) => {

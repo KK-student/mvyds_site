@@ -1,9 +1,9 @@
 import { useState } from 'react';
 
 import CommentContainer from './CommentContainer.jsx';
-import { CommentLikeDislikeButtons } from './LikeDislikeButtons.jsx';
+import { CommentLikeDislikeButtons } from '../LikeDislikeButtons.jsx';
 
-import { buildFullURL, isEmptyObject, parseJSONTextWithBigInt } from '../misc_functions.js';
+import { buildFullURL, isEmptyObject, parseJSONTextWithBigInt } from '../../misc_functions.js';
 
 export default function Comment({ author, text, creation_time, replies, show_video = false, video_id, comment_id }) {
   let [showReplies, setShowReplies] = useState(false);

@@ -5,7 +5,7 @@ import Searchbar from './Searchbar.jsx';
 import AISlowDownLink from './AISlowDownLink.jsx';
 import VideoCell from './VideoCell.jsx';
 import User from './User.jsx';
-import { CommentById } from './Comment.jsx';
+import { CommentById } from './comments/Comment.jsx';
 
 import { buildFullURL, isEmptyObject, parseJSONTextWithBigInt } from '../misc_functions.js';
 
