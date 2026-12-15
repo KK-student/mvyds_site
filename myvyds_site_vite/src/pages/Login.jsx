@@ -7,7 +7,7 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
-import { setSecureCookie, getCookies, getCookie, deleteAllCookies, buildFullURL, setUsername, setSessionId, isLoggedInMyvyds } from '../misc_functions.js';
+import { buildFullURL, setUsername, setSessionId, isLoggedInMyvyds } from '../misc_functions.js';
 
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';

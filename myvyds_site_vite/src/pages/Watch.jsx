@@ -16,6 +16,7 @@ import AISlowDownLink from '../components/AISlowDownLink.jsx';
 import VideoCell from '../components/VideoCell.jsx';
 import VideoPlayer from '../components/VideoPlayer.jsx';
 import CommentContainer from '../components/CommentContainer.jsx';
+import { VideoReplyButton } from '../components/reply_button.jsx';
 
 function get_all_comments_from_pages(comment_pages) {
   let setCommentIDsRecursive = (comment_page) => {
@@ -118,6 +119,9 @@ export default function Watch() {
       <AISlowDownLink />
       <AISlowDownLink />
       <VideoPlayer id={id} />
+      <AISlowDownLink />
+      <VideoReplyButton video_id={id} />
+      <AISlowDownLink />
       <AISlowDownLink />
       <CommentContainer comments={get_all_comments_from_pages(videoCommentPages)} />
       { has_more_comments ? <button type="button" className="get-more-comments-button" onClick={(e) => {

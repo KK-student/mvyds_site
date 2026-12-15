@@ -72,7 +72,7 @@ export function VideoLikeDislikeButtons({ video_id }) {
 
   if (is_user_lv_set) {
     // liked = user_lv.liked_videos.indexOf(BigInt.asUintN(64, BigInt(video_id))) >= 0;
-    liked = findBigN(user_lv.liked_videos) >= 0;
+    liked = findBigN(user_lv.liked_videos, BigInt.asUintN(64, BigInt(video_id))) >= 0;
   } else {
     liked = false;
 
@@ -97,7 +97,7 @@ export function VideoLikeDislikeButtons({ video_id }) {
 
   if (is_user_dv_set) {
     // disliked = user_dv.disliked_videos.indexOf(BigInt.asUintN(64, BigInt(video_id))) >= 0;
-    disliked = findBigN(user_dv.disliked_videos) >= 0;
+    disliked = findBigN(user_dv.disliked_videos, BigInt.asUintN(64, BigInt(video_id))) >= 0;
   } else {
     disliked = false;
 
