@@ -7,7 +7,8 @@
     "dev": "vite --host",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build-doc": "jsdoc -d ./docs -r -R ./README.md -P ./package.json ./src"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.3.1",

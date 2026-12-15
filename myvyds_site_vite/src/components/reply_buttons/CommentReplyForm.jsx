@@ -4,7 +4,7 @@ import { buildFullURL, getUsernameSessionIdForm, isOkResponseCode, getUsername, 
 
 /**
  * Represents a form with a textbox and a ReplyButton that shows the text "Submit" and makes the reply whenever it is clicked. 
- * @param {unsigned 64bit number or a string representing an unsigned 64bit number} comment_id - The comment id of the comment to which to reply to. 
+ * @param {object} comment_id - The comment id of the comment to which to reply to. The type of this parameter must be either an unsigned 64bit number or a string representing an unsigned 64bit number. 
  * @param {function} changeStateFunc - A function that changes the state of the React parent component after the request to the server in order to create the reply is made. Could be used to, for example, hide the form after the user clicks the "Submit" button. The function must not take any parameters. 
  */
 export default function CommentReplyForm({ comment_id, changeStateFunc }) {
