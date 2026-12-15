@@ -1,6 +1,6 @@
 import { LOGIN_URL } from '../../global_constants.js';
 
-import { redirectToPage } from '../../misc_functions.js';
+import GenericLoggedInActionButton from '../generic_buttons/GenericLoggedInActionButton.jsx';
 
 /**
  * Represents a reply button. If `check_login` == true and the user is not logged in, then they will be redirected to the given login page (`login_url`). 
@@ -16,17 +16,7 @@ import { redirectToPage } from '../../misc_functions.js';
 export default function ReplyButton({ onClickReply, button_options = {type: "submit"}, class_names, check_login = false, isLoggedInCheckerFunc, login_url = LOGIN_URL, text = "Reply" }) {
   return (
     <>
-      <button className={`reply-button ${class_names}`} {...button_options} onClick={(e) => {
-        if (check_login && !isLoggedInCheckerFunc()) {
-          e.preventDefault();
-          redirectToPage(login_url);
-          return;
-        }
-        if (onClickReply != undefined) {
-          e.preventDefault();
-          onClickReply(e);
-        }
-      }}>{text}</button>
+      <GenericLoggedInActionButton onClickReply={onClickReply} button_options={button_options} class_names={class_names} check_login={check_login} isLoggedInCheckerFunc={isLoggedInCheckerFunc} login_url={login_url} text={text} />
     </>
   );
 }
