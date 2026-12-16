@@ -31,6 +31,7 @@ export default function VideoReplyButton({ video_id, updateParentStateFunc }) {
           let username = getUsername();
           let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
           console.error(`Error: Failed to add a reply to the specified video (endpoint_url = "${endpoint_url}", video_id = ${video_id}, username = ${username}, session_id defined: ${session_id_defined}), comment_text: "${comment_text}". `);
+          return;
         }
 
         //Update state of parent component: 

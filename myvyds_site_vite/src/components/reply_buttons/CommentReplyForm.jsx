@@ -36,6 +36,7 @@ export default function CommentReplyForm({ comment_id, changeStateFunc }) {
           let username = getUsername();
           let session_id_defined = !(getSessionId() == undefined || getSessionId() === "");
           console.error(`Error: Failed to add a reply to the specified comment (endpoint_url = "${endpoint_url}", comment_id = ${comment_id}, username = ${username}, session_id defined: ${session_id_defined}), reply_text: "${reply_text}". `);
+          return;
         }
 
         //Change the state of the parent React component. 
