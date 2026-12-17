@@ -32,7 +32,8 @@ export default function Comment({ author, text, creation_time, replies, show_vid
   let [show_reply_form, setShowForm] = useState(false); //Whether or not if the reply form should be shown. 
 
   //Determine whether or not this is the user's own comment: 
-  let is_own_comment = isLoggedInMyvyds() ? getUsername() === author : false;
+  let is_logged_in = isLoggedInMyvyds();
+  let is_own_comment = is_logged_in ? getUsername() === author : false;
 
   //Show comment: 
   let replies_button = <button className="show-hide-replies-button" type="button" onClick={(e) => {
@@ -64,7 +65,7 @@ export default function Comment({ author, text, creation_time, replies, show_vid
           </div>
         </div>
         {!edit_mode_data.edit_mode ? <div className="comment-buttons">
-          {is_own_comment ? <>
+          {is_own_comment || !is_logged_in ? <>
             <CommentDeleteButton comment_id={comment_id} changeStateFunc={upFunc} />
             <CommentEditButton onClickEdit={() => {
               setEditModeData(new EditModeData(true));
