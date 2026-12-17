@@ -8,7 +8,7 @@ import { VideoLikeDislikeButtons } from '../LikeDislikeButtons.jsx';
 import VideoDescriptionEditButton from '../edit_buttons/VideoDescriptionEditButton.jsx';
 import VideoDescriptionEditForm from '../edit_buttons/VideoDescriptionEditForm.jsx';
 
-import { parseJSONTextWithBigInt, buildFullURL, isOkResponseCode } from '../../misc_functions.js';
+import { parseJSONTextWithBigInt, buildFullURL, isOkResponseCode, isLoggedInMyvyds, getUsername } from '../../misc_functions.js';
 
 export default function VideoPlayer({ id }) {
   //Get video information:
@@ -43,10 +43,14 @@ export default function VideoPlayer({ id }) {
     author = videoBasicInfo.author;
   }
 
+  //Get video mpd file url: 
   const video_source = buildFullURL("/video/get_video_file/" + id + "/output.mpd");
 
   //Show/hide edit description form: 
   let [show_ed_form, setShowEDForm] = useState(false);
+
+  //Determine if the given video belongs to the user: 
+  let is_video_own = isLoggedInMyvyds() ? getUsername() === author : false;
 
   //Build the component: 
   return (
@@ -58,12 +62,12 @@ export default function VideoPlayer({ id }) {
           <p className="video-player-title">{title}</p>
           <div className="small-video-actions-buttons">
             <VideoLikeDislikeButtons video_id={id} />
-            {!show_ed_form ? <VideoDescriptionEditButton video_id={id} onClickEditDescription={() => {
+            {is_video_own && !show_ed_form ? <VideoDescriptionEditButton video_id={id} onClickEditDescription={() => {
               setShowEDForm(true);
             }}/> : null}
           </div>
         </div>
-        <p className="video-player-description">{show_ed_form ? <VideoDescriptionEditForm changeStateFunc={() => {
+        <p className="video-player-description">{is_video_own && show_ed_form ? <VideoDescriptionEditForm changeStateFunc={() => {
           setShowEDForm(false);
           setVideoBasicInfo(undefined);
         }}/> : description}</p>
