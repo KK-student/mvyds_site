@@ -8,7 +8,7 @@ import CommentEditForm from '../edit_buttons/CommentEditForm.jsx';
 import CommentEditButton from '../edit_buttons/CommentEditButton.jsx';
 import CommentDeleteButton from '../delete_buttons/CommentDeleteButton.jsx';
 
-import { buildFullURL, isEmptyObject, parseJSONTextWithBigInt, randomUInt } from '../../misc_functions.js';
+import { buildFullURL, isEmptyObject, parseJSONTextWithBigInt, randomUInt, isLoggedInMyvyds, getUsername } from '../../misc_functions.js';
 
 export default function Comment({ author, text, creation_time, replies, show_video = false, video_id, comment_id, updateParentFunc }) {
   let upFunc = () => {
@@ -30,6 +30,9 @@ export default function Comment({ author, text, creation_time, replies, show_vid
   let [showReplies, setShowReplies] = useState(false); //Whether or not if the replies should be shown. 
   let [video_data, setVideoData] = useState({}); //Data of the comment's video. 
   let [show_reply_form, setShowForm] = useState(false); //Whether or not if the reply form should be shown. 
+
+  //Determine whether or not this is the user's own comment: 
+  let is_own_comment = isLoggedInMyvyds() ? getUsername() === author : false;
 
   //Show comment: 
   let replies_button = <button className="show-hide-replies-button" type="button" onClick={(e) => {
@@ -61,13 +64,15 @@ export default function Comment({ author, text, creation_time, replies, show_vid
           </div>
         </div>
         {!edit_mode_data.edit_mode ? <div className="comment-buttons">
-          <CommentDeleteButton comment_id={comment_id} changeStateFunc={upFunc} />
+          {is_own_comment ? <>
+            <CommentDeleteButton comment_id={comment_id} changeStateFunc={upFunc} />
+            <CommentEditButton onClickEdit={() => {
+              setEditModeData(new EditModeData(true));
+            }}/>
+          </>: null}
           <CommentReplyButton is_form_shown={show_reply_form} showFormFunction={() => {
             setShowForm(true);
           }} />
-          <CommentEditButton onClickEdit={() => {
-            setEditModeData(new EditModeData(true));
-          }}/>
           {show_reply_form ? <CommentReplyForm comment_id={comment_id} changeStateFunc={() => {
             setShowForm(false);
             upFunc();
