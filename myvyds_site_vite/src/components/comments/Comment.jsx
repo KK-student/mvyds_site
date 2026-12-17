@@ -6,6 +6,7 @@ import CommentReplyButton from '../reply_buttons/CommentReplyButton.jsx';
 import CommentReplyForm from '../reply_buttons/CommentReplyForm.jsx';
 import CommentEditForm from '../edit_buttons/CommentEditForm.jsx';
 import CommentEditButton from '../edit_buttons/CommentEditButton.jsx';
+import CommentDeleteButton from '../delete_buttons/CommentDeleteButton.jsx';
 
 import { buildFullURL, isEmptyObject, parseJSONTextWithBigInt, randomUInt } from '../../misc_functions.js';
 
@@ -60,6 +61,7 @@ export default function Comment({ author, text, creation_time, replies, show_vid
           </div>
         </div>
         {!edit_mode_data.edit_mode ? <div className="comment-buttons">
+          <CommentDeleteButton comment_id={comment_id} changeStateFunc={upFunc} />
           <CommentReplyButton is_form_shown={show_reply_form} showFormFunction={() => {
             setShowForm(true);
           }} />

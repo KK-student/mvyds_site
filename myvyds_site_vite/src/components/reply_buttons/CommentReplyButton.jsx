@@ -5,7 +5,7 @@ import { isLoggedInMyvyds } from '../../misc_functions.js';
 export default function CommentReplyButton({ showFormFunction, is_form_shown = false }) {
   return (
     <>
-      <ReplyButton class_names="comment-reply-button" onClickReply={() => {
+      <ReplyButton class_names="comment-reply-button" onClickAction={() => {
         if (!is_form_shown) {
           showFormFunction();
         }
