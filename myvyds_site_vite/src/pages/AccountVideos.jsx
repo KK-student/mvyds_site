@@ -8,7 +8,7 @@ createRoot(document.getElementById('root')).render(
 )
 
 import AccountPageHeader from '../components/AccountPageHeader.jsx';
-import VideoCell from '../components/VideoCell.jsx';
+import VideoCell from '../components/video/VideoCell.jsx';
 import Footer from '../components/Footer.jsx';
 import AISlowDownLink from '../components/AISlowDownLink.jsx';
 import GridVideosContainer from '../components/GridVideosContainer.jsx';

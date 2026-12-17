@@ -3,9 +3,9 @@ import { useState } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEllipsisVertical } from '@fortawesome/free-solid-svg-icons'
 
-import { getAllUserPlaylists, getUserPublicPlaylists } from './PlaylistCell.jsx';
+import { getAllUserPlaylists, getUserPublicPlaylists } from '../PlaylistCell.jsx';
 
-import { parseJSONTextWithBigInt, jsonStringifyWithBigInt, buildFullURL, isLoggedInMyvyds, randomUInt, getUsernameSessionIdForm } from '../misc_functions.js';
+import { parseJSONTextWithBigInt, jsonStringifyWithBigInt, buildFullURL, isLoggedInMyvyds, randomUInt, getUsernameSessionIdForm } from '../../misc_functions.js';
 
 export default function VideoCell({id, extra_menu_items = []}) {
   let [videoBasicInfo, setVideoBasicInfo] = useState(undefined);

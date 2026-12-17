@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import VideoCell from '../components/VideoCell.jsx';
+import VideoCell from '../components/video/VideoCell.jsx';
 
 export default function GridVideosContainer({ video_ids, extra_menu_items }) {
   let video_cells = [];

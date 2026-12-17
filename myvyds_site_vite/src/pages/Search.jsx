@@ -13,7 +13,7 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import Searchbar from '../components/Searchbar.jsx';
 import AISlowDownLink from '../components/AISlowDownLink.jsx';
-import VideoCell from '../components/VideoCell.jsx';
+import VideoCell from '../components/video/VideoCell.jsx';
 import User from '../components/User.jsx';
 import { CommentById } from '../components/comments/Comment.jsx';
 

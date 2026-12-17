@@ -13,7 +13,7 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import Searchbar from '../components/Searchbar.jsx';
 import AISlowDownLink from '../components/AISlowDownLink.jsx';
-import VideoPlayer from '../components/VideoPlayer.jsx';
+import VideoPlayer from '../components/video/VideoPlayer.jsx';
 import CommentContainer from '../components/comments/CommentContainer.jsx';
 import VideoReplyButton from '../components/reply_buttons/VideoReplyButton.jsx';
 
@@ -99,6 +99,7 @@ export default function Watch() {
 
   let has_more_comments = exists_more_comments(videoCommentPages, id);
 
+  //Force rerender function: 
   let forceRerender = () => {
     setVideoCommentPages([]);
   };

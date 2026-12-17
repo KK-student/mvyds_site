@@ -3,7 +3,7 @@ import { StrictMode, useState } from 'react';
 import Header from './Header.jsx';
 import Searchbar from './Searchbar.jsx';
 import AISlowDownLink from './AISlowDownLink.jsx';
-import VideoCell from './VideoCell.jsx';
+import VideoCell from './video/VideoCell.jsx';
 import User from './User.jsx';
 import { CommentById } from './comments/Comment.jsx';
 
