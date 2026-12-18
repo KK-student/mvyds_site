@@ -22,6 +22,7 @@ export default defineConfig({
         account_comments: './account/comments.html',
         account_playlists: './account/playlists.html',
         account_playlist: './account/playlist.html',
+        settings: './settings.html',
       },
       output: {
         entryFileNames: '[name]-[hash].js',
