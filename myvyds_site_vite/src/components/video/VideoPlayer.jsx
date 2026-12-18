@@ -67,7 +67,7 @@ export default function VideoPlayer({ id }) {
             }}/> : null}
           </div>
         </div>
-        <p className="video-player-description">{is_video_own && show_ed_form ? <VideoDescriptionEditForm changeStateFunc={() => {
+        <p className="video-player-description">{is_video_own && show_ed_form ? <VideoDescriptionEditForm video_id={id} old_text={description} changeStateFunc={() => {
           setShowEDForm(false);
           setVideoBasicInfo(undefined);
         }}/> : description}</p>
