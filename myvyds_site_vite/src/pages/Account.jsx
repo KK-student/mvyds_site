@@ -7,13 +7,8 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
-import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
-import Searchbar from '../components/Searchbar.jsx';
 import AISlowDownLink from '../components/AISlowDownLink.jsx';
-import VideoCell from '../components/video/VideoCell.jsx';
-import User from '../components/User.jsx';
-import { CommentById } from '../components/comments/Comment.jsx';
 import AccountPageHeader from '../components/AccountPageHeader.jsx';
 
 import { buildFullURL, getUrlParameters, isEmptyObject, parseJSONTextWithBigInt, redirectTo404Page, isOkResponseCode } from '../misc_functions.js';

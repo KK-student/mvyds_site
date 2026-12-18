@@ -8,14 +8,14 @@ createRoot(document.getElementById('root')).render(
 )
 
 import AccountPageHeader from '../components/AccountPageHeader.jsx';
-import VideoCell from '../components/video/VideoCell.jsx';
 import Footer from '../components/Footer.jsx';
 import AISlowDownLink from '../components/AISlowDownLink.jsx';
 import PlaylistCell from '../components/PlaylistCell.jsx';
 
-import { buildFullURL, getUrlParameters, isEmptyObject, parseJSONTextWithBigInt, getUsername, isLoggedInMyvyds, getSessionId, getUsernameSessionIdForm, isOkResponseCode, redirectTo404Page } from '../misc_functions.js';
+import { buildFullURL, getUrlParameters, isEmptyObject, parseJSONTextWithBigInt, getUsername, isLoggedInMyvyds, getUsernameSessionIdForm, isOkResponseCode, redirectTo404Page } from '../misc_functions.js';
 
 function AccountPlaylists() {
+  //Get and parse url parameters: 
   let urlParameters = getUrlParameters();
   let user_id;
   if (urlParameters.has("user_id")) {
@@ -24,13 +24,17 @@ function AccountPlaylists() {
     user_id = "USER NOT FOUND";
     redirectTo404Page();
   }
+
+  //Determine if user is viewing their own playlists: 
   let cookie_username = getUsername();
   let viewing_own = isLoggedInMyvyds() && user_id === cookie_username;
 
+  //Get user's public info: 
   let user_id_encoded = encodeURIComponent(user_id);
   let [user_data, setUserData] = useState({});
   let is_user_data_set = !isEmptyObject(user_data);
   if (!is_user_data_set) {
+    //Fetch user's public info: 
     let api_ud_url = buildFullURL(`/user/get_public_info?user_id=${user_id_encoded}`);
     let xhr = new XMLHttpRequest(api_ud_url);
     xhr.open("GET", api_ud_url, true);
@@ -43,10 +47,12 @@ function AccountPlaylists() {
     xhr.send();
   }
 
+  //Get playlist data: 
   let [playlists_data, setPlaylistsData] = useState(null);
   let is_playlists_data_set = playlists_data != null;
   if (!is_playlists_data_set) {
     let parsePlaylistNames = (user_id, json_data) => {
+      //Parse playlist names: 
       let pl_data = [];
       for (let name of json_data["public_playlist_names"]) {
         pl_data.push({
@@ -67,6 +73,7 @@ function AccountPlaylists() {
       return pl_data;
     };
     if (viewing_own) {
+      //Fetch private playlist data: 
       let api_url = buildFullURL(`/user/get_playlist_names`);
       let xhr = new XMLHttpRequest();
       xhr.open("POST", api_url, true);
@@ -76,6 +83,7 @@ function AccountPlaylists() {
       };
       xhr.send(getUsernameSessionIdForm());
     } else {
+      //Fetch public playlist data: 
       let api_url = buildFullURL(`/user/get_public_playlist_names?user_id=${user_id}`);
       fetch(api_url).then((resp) => resp.text()).then((text) => {
         let json_data = parseJSONTextWithBigInt(text);
@@ -84,6 +92,7 @@ function AccountPlaylists() {
     }
   }
 
+  //Build component: 
   return (
     <>
       <AccountPageHeader user_id={user_id} user_data={user_data} />

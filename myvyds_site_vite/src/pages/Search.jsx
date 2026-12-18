@@ -19,7 +19,8 @@ import { CommentById } from '../components/comments/Comment.jsx';
 
 //A search page. 
 function SearchPage() {
-  let [search_results, setSearchResults] = useState([]);
+  let [search_results, setSearchResults] = useState(undefined);
+  let search_results_set = search_results != undefined;
   let getSearchResults = async (query) => {
     if (query.length == 0) {
       setSearchResults([]);
@@ -34,27 +35,49 @@ function SearchPage() {
   };
   //Get the query from the url parameters, if available and perform a search in the database. 
   let urlParams = getUrlParameters();
-  if (search_results.length == 0 && urlParams.has("query")) {
+  let getSearchResultsFromURLQuery = () => {
+    console.log("Getting search results from url query!");
     let query = urlParams.get("query");
     if (query) {
       getSearchResults(query);
     }
+  };
+  if (!search_results_set && urlParams.has("query")) {
+    getSearchResultsFromURLQuery();
   }
+  //Get the query from the search bar, if available and perform a search in the database. 
+  let getSearchResultsFromSearchbarQuery = (form) => {
+    console.log("Getting search results from searchbar query!");
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+    let query = data.input;
+    getSearchResults(query);
+  };
   //Build the component. 
+  let searchbar_form_element_id = `search_page_searchbar_form`;
   return (
     <>
       <Header />
       <AISlowDownLink />
-      <Searchbar onSubmitFunction={async (e) => {
+      <Searchbar form_element_id={searchbar_form_element_id} onSubmitFunction={async (e) => {
         e.preventDefault();
-        const formData = new FormData(e.target);
-        const data = Object.fromEntries(formData.entries());
-        let query = data.input;
-        getSearchResults(query);
+        getSearchResultsFromSearchbarQuery(e.target);
       }}/>
       <AISlowDownLink />
       <AISlowDownLink />
-      <SearchResultsComponent search_results={search_results}/>
+      <SearchResultsComponent search_results={search_results} updateParentFunc={() => {
+        if (urlParams.has("query") && urlParams.get("query").length > 0) {
+          //Refresh the search results by reloading the page: 
+          window.location.reload();
+          return;
+        }
+        //Refresh search results by redirecting to "/search.html?query=[user's search query]": 
+        let form = document.getElementById(searchbar_form_element_id);
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+        let query = data.input;
+        window.location.href = "/search.html?query=" + encodeURIComponent(query);
+      }}/>
       <AISlowDownLink />
       <AISlowDownLink />
       <AISlowDownLink />
@@ -64,7 +87,7 @@ function SearchPage() {
 }
 
 //A component that displays the given search results. 
-function SearchResultsComponent({ search_results }) {
+function SearchResultsComponent({ search_results = [], updateParentFunc }) {
   let resultingComponents = [];
   console.log("Search results: ");
   console.log(search_results);
@@ -76,7 +99,7 @@ function SearchResultsComponent({ search_results }) {
     } else if (doc_type == 2) {
       //Item is a comment.
       console.log(`Got comment_id: ${id}`);
-      resultingComponents.push(<CommentById key={id} comment_id={id} />);
+      resultingComponents.push(<CommentById key={id} comment_id={id} updateParentFunc={updateParentFunc} />);
     } else if (doc_type == 1) {
       resultingComponents.push(<User key={id} user_id={id} />);
     }

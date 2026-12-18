@@ -7,13 +7,8 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
-import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
-import Searchbar from '../components/Searchbar.jsx';
 import AISlowDownLink from '../components/AISlowDownLink.jsx';
-import VideoCell from '../components/video/VideoCell.jsx';
-import User from '../components/User.jsx';
-import { CommentById } from '../components/comments/Comment.jsx';
 import AccountPageHeader from '../components/AccountPageHeader.jsx';
 import { CommentContainerByIDs } from '../components/comments/CommentContainer.jsx';
 
@@ -45,7 +40,9 @@ function Account() {
   return (
     <>
       <AccountPageHeader user_id={user_id} user_data={user_data} />
-      <CommentContainerByIDs comment_ids={is_user_data_set ? user_data.comments : []} show_video={true} />
+      <CommentContainerByIDs comment_ids={is_user_data_set ? user_data.comments : []} show_video={true} updateParentFunc={() => {
+        setUserData({});
+      }} />
       <AISlowDownLink />
       <AISlowDownLink />
       <AISlowDownLink />
