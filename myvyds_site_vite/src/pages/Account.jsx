@@ -34,7 +34,7 @@ function Account() {
   if (!is_user_data_set) {
     let api_endpoint = `/user/get_public_info?user_id=${user_id_encoded}`;
     let xhr = new XMLHttpRequest();
-    xhr.open("GET", api_endpoint, true);
+    xhr.open("GET", buildFullURL(api_endpoint), true);
     xhr.onload = () => {
       if (!isOkResponseCode(xhr.status)) {
         redirectTo404Page();
